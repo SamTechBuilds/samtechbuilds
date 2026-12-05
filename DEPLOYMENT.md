@@ -1,4 +1,4 @@
-# Deploying Sam Tech Builds to samtechbuilds.com (Vercel)
+# Deploying Sam Tech Builds to www.samtechbuilds.com (Vercel)
 
 _Last checked: 4 December 2026. Re-check the DNS state before you change anything._
 
@@ -13,10 +13,10 @@ _Last checked: 4 December 2026. Re-check the DNS state before you change anythin
 | Output directory | Default. There's no `public/` folder, so Vercel serves the repo root. |
 | Install command | None (no `package.json`) |
 | Function | `api/send-telegram.js` → `POST /api/send-telegram` (Node, no dependencies) |
-| Config | `vercel.json` (www → apex redirect, security and cache headers), `.vercelignore` (keeps `netlify/`, `scripts/` and the docs out of the deployment) |
+| Config | `vercel.json` (security and cache headers only, **no domain redirects**), `.vercelignore` (keeps `netlify/`, `scripts/` and the docs out of the deployment) |
 | Project pages | Pre-generated: after editing `projects/registry.js`, run `node scripts/build-projects.mjs` locally and commit |
 | Routes | Real files, so no SPA rewrite is needed. `/projects/ameer-ali/` is a real `index.html`; unknown paths get `404.html` |
-| Canonical origin | `https://samtechbuilds.com` |
+| Canonical origin | `https://www.samtechbuilds.com` (the primary domain in Vercel; the bare domain redirects to it in the Vercel dashboard) |
 
 ### Environment variables (Vercel → Project → Settings → Environment Variables)
 
@@ -37,7 +37,7 @@ Netlify Forms doesn't exist on Vercel, so **Telegram is the delivery channel**:
 2. The visitor only sees "sent" when Telegram confirms delivery. There's no fake success.
 3. If delivery fails (Telegram down, wrong token, no signal), the form keeps every value and shows **Email these details** and **Send on WhatsApp** buttons, prefilled with the visitor's message. An enquiry is never silently lost.
 
-Health check: open `https://samtechbuilds.com/api/send-telegram` in a browser. It should show `"TELEGRAM_BOT_TOKEN_set":true,"TELEGRAM_CHAT_ID_set":true` (yes/no only, never the values).
+Health check: open `https://www.samtechbuilds.com/api/send-telegram` in a browser. It should show `"TELEGRAM_BOT_TOKEN_set":true,"TELEGRAM_CHAT_ID_set":true` (yes/no only, never the values).
 
 > The old `samtechbuilds.netlify.app` keeps working during the move: on a `*.netlify.app` address the form automatically uses the Netlify Function and Netlify Forms instead.
 
@@ -58,7 +58,9 @@ Health check: open `https://samtechbuilds.com/api/send-telegram` in a browser. I
 ### Step B — Add the domain in Vercel
 
 1. Project → **Settings → Domains** → add `samtechbuilds.com`.
-2. When Vercel suggests adding `www.samtechbuilds.com`, accept it and choose to **redirect www to samtechbuilds.com** (on the www domain: **Edit → Redirect to → samtechbuilds.com**, permanent). `vercel.json` also has an explicit www → apex 301 rule.
+2. Keep **`www.samtechbuilds.com` as the primary domain** and let Vercel redirect `samtechbuilds.com` → `www` (this is how the live project is set up).
+
+> ⚠️ **Never add a www/apex redirect to `vercel.json` as well.** The domain redirect lives in the Vercel dashboard only. A second, opposite rule in `vercel.json` caused a redirect loop in December 2026: every CSS, JS, font and image request bounced between the two hostnames, so the site loaded unstyled and the products, services, pricing and FAQ sections were empty.
 3. Vercel shows a **domain card** for each name with the exact DNS values to use. Keep this page open.
 
 ### Step C — DNS records at BigRock
@@ -91,24 +93,40 @@ Notes:
 1. Back in Vercel → Domains, wait for both domains to show **Valid Configuration** (often 15–30 minutes, up to 24–48 h).
 2. Vercel issues the SSL certificate automatically once DNS resolves to it.
 
+### `.vercelignore` and GitHub web uploads
+
+GitHub's **"Add files via upload"** drops files whose names start with a dot, so `.vercelignore` never reached the repository. Create it once with **Add file → Create new file**, name it `.vercelignore`, and paste:
+
+```
+netlify/
+netlify.toml
+scripts/
+DEPLOYMENT.md
+README.md
+*.patch
+```
+
+Until then, those files are publicly readable on the site. They contain no secrets, but they don't need to be public.
+
 ## 3. Production checks
 
 ```bash
 dig a samtechbuilds.com +short          # expect 76.76.21.21 (or your card's A value)
 dig cname www.samtechbuilds.com +short  # expect your card's CNAME target
-curl -sI http://samtechbuilds.com | head -3                  # expect redirect to https://samtechbuilds.com/
-curl -sI https://www.samtechbuilds.com | head -3             # expect 301/308 → https://samtechbuilds.com/
-curl -sI https://samtechbuilds.com/projects/ameer-ali/ | head -1   # expect 200
-curl -s  https://samtechbuilds.com/api/send-telegram          # both *_set: true
-curl -s  https://samtechbuilds.com/robots.txt
-curl -s  https://samtechbuilds.com/sitemap.xml
-curl -sI https://samtechbuilds.com/manifest.webmanifest | grep -i content-type   # application/manifest+json
-curl -sI https://samtechbuilds.com/netlify/functions/send-telegram.js | head -1  # expect 404 (excluded)
+curl -sI https://samtechbuilds.com | head -3                 # expect 308 → https://www.samtechbuilds.com/
+curl -sI https://www.samtechbuilds.com/style.css | head -1   # expect 200 (NOT 308 — a 308 here means a redirect loop)
+curl -sI https://www.samtechbuilds.com/config.js | head -1   # expect 200
+curl -sI https://www.samtechbuilds.com/projects/ameer-ali/ | head -1   # expect 200
+curl -s  https://www.samtechbuilds.com/api/send-telegram      # both *_set: true
+curl -s  https://www.samtechbuilds.com/robots.txt
+curl -s  https://www.samtechbuilds.com/sitemap.xml
+curl -sI https://www.samtechbuilds.com/manifest.webmanifest | grep -i content-type   # application/manifest+json
+curl -sI https://www.samtechbuilds.com/scripts/build-projects.mjs | head -1  # expect 404 once .vercelignore is in the repo
 ```
 
 On a phone:
 
-- [ ] Valid padlock on `samtechbuilds.com`, and `www` lands on `samtechbuilds.com`
+- [ ] Valid padlock on `www.samtechbuilds.com`, and `samtechbuilds.com` lands on `www`
 - [ ] Menu drawer, services, the Ameer Ali carousel and the screenshot viewer work
 - [ ] `/projects/ameer-ali` and `/projects/ameer-ali/` both open
 - [ ] A real enquiry arrives in Telegram
@@ -116,7 +134,7 @@ On a phone:
 - [ ] DevTools console: no errors, no mixed-content warnings
 - [ ] Optional: Chrome menu shows **Install app**
 
-Then add `https://samtechbuilds.com` to **Google Search Console** and submit `https://samtechbuilds.com/sitemap.xml`.
+Then add `https://www.samtechbuilds.com` to **Google Search Console** and submit `https://www.samtechbuilds.com/sitemap.xml`.
 
 ## 4. After the move
 

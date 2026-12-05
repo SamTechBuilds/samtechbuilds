@@ -179,7 +179,7 @@ cd <YOUR-PROJECT-FOLDER>
 
 ## 🚀 Deployment
 
-Production target: **Vercel** (static files + `api/send-telegram.js`), domain **https://samtechbuilds.com**.
+Production target: **Vercel** (static files + `api/send-telegram.js`), domain **https://www.samtechbuilds.com** (the bare domain redirects to www in the Vercel dashboard; never add a domain redirect to `vercel.json` too).
 No build command; `vercel.json` holds redirects and headers, and `.vercelignore` keeps Netlify-only files out.
 Full steps, the BigRock DNS records and the launch checklist are in **[DEPLOYMENT.md](DEPLOYMENT.md)**.
 

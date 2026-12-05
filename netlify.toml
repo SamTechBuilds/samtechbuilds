@@ -12,21 +12,9 @@
   node_bundler = "esbuild"
 
 # ---------- Canonical domain ----------
-# https://samtechbuilds.com is canonical. Netlify also redirects www → apex automatically
-# once both domains are added and the apex is set as primary; this rule makes it explicit.
-# samtechbuilds.netlify.app is intentionally NOT redirected so it stays usable for testing
-# (every page's <link rel="canonical"> points search engines to samtechbuilds.com).
-[[redirects]]
-  from = "https://www.samtechbuilds.com/*"
-  to = "https://samtechbuilds.com/:splat"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "http://www.samtechbuilds.com/*"
-  to = "https://samtechbuilds.com/:splat"
-  status = 301
-  force = true
+# No domain redirects here on purpose. https://www.samtechbuilds.com is canonical and the
+# bare-domain -> www redirect is configured in the hosting dashboard. Adding a www/apex rule
+# here as well can create a redirect loop (this happened on Vercel, Dec 2026).
 
 # ---------- Headers ----------
 [[headers]]

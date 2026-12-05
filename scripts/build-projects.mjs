@@ -14,8 +14,8 @@ import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-// Canonical production origin. Override only for testing: SITE_URL=https://example.netlify.app node scripts/build-projects.mjs
-const SITE_URL = (process.env.SITE_URL || "https://samtechbuilds.com").replace(/\/$/, "");
+// Canonical production origin (www is the primary domain in Vercel; the bare domain redirects to it there). Override only for testing: SITE_URL=https://example.netlify.app node scripts/build-projects.mjs
+const SITE_URL = (process.env.SITE_URL || "https://www.samtechbuilds.com").replace(/\/$/, "");
 const projects = require(join(ROOT, "projects/registry.js"));
 const UI = require(join(ROOT, "projects/showcase-render.js"));
 const { esc } = UI;
