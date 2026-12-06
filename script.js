@@ -134,6 +134,19 @@
   fill("faq", S.faq.map((f) => `<details class="faq reveal"><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join(""));
   // Footer "Explore": STB Apps is linked only once its site is live (SITE.stbApps.live).
   const A = S.stbApps;
+  // "Meet STB Apps": app cards always; the link and the floating shortcut only once the site is live.
+  if (A && A.apps) {
+    fill("stb-apps", `
+      <div class="sa-head"><div><p class="eyebrow">STB Apps</p><h2 id="stb-apps-h" class="h-sm">${esc(A.tagline)}</h2><p class="sub">${esc(A.intro)}</p></div>
+        ${A.live ? `<a class="btn btn-ghost sa-cta" href="${esc(A.url)}" target="_blank" rel="noopener">Explore STB Apps<span class="sr-only"> (opens in a new tab)</span> <span aria-hidden="true">→</span></a>`
+                 : `<p class="sa-soon"><span class="soon-tag">Coming soon</span>Downloads will be listed once each app has a signed release.</p>`}</div>
+      <ul class="sa-grid">${A.apps.map((a) => `
+        <li class="card sa-card spot"><span class="sa-mono" aria-hidden="true">${esc(a.name.charAt(0))}</span>
+          <div><p class="kind-row"><span class="kind">Android app</span>${badge(a.status)}</p><h3>${esc(a.name)}</h3><p class="sa-tag">${esc(a.tagline)}</p><p>${esc(a.desc)}</p>
+          ${lis(a.tags, "tags")}</div></li>`).join("")}</ul>`);
+    const fab = $("#appsFloat");
+    if (fab && A.live) { fab.href = A.url; fab.hidden = false; }
+  }
   fill("footer-explore", [
     `<li><a href="#stb-products">STB Products</a></li>`,
     `<li><a href="/projects/ameer-ali/">Client Case Study</a></li>`,

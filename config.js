@@ -49,7 +49,20 @@ window.SITE = {
   },
   // STB Apps (separate site). Keep live: false until apps.samtechbuilds.com is deployed and verified;
   // until then it is shown as "Coming soon" and never linked.
-  stbApps: { name: "STB Apps", url: "https://apps.samtechbuilds.com/", live: false },
+  stbApps: {
+    name: "STB Apps", url: "https://apps.samtechbuilds.com/", live: false,
+    tagline: "Useful Apps. Built for Everyday Life.",
+    intro: "Free Android apps from Sam Tech Builds: no ads, made to work offline, in English and Tamil.",
+    // Status stays "In Development" until a signed APK is published on STB Apps. No download links here.
+    apps: [
+      { name: "UnitWise", status: "In Development", tagline: "Unit-price comparison for everyday shopping.",
+        desc: "Compare unit prices while you shop, keep shopping lists and stay within your budget.",
+        tags: ["Offline", "No ads", "English & Tamil"] },
+      { name: "StashMap", status: "In Development", tagline: "Find anything. Remember everywhere.",
+        desc: "An offline-first tracker for where you keep your belongings, so you can find them later.",
+        tags: ["Offline-first", "No ads", "English & Tamil"] }
+    ]
+  },
 
   // Project status labels (one vocabulary everywhere): Live, Completed, In Development, Prototype, Coming Soon.
   statuses: { "Live": "live", "Completed": "done", "In Development": "dev", "Prototype": "proto", "Coming Soon": "soon" },

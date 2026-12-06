@@ -315,3 +315,35 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),
 .load-failed #stb-products,.load-failed #prototypes,.load-failed #services,.load-failed #pricing,.load-failed #faq,.load-failed .tech-marquee,
 .load-failed [data-render],.load-failed #enquiryForm,.load-failed .cta-row,.load-failed .contact-list,.load-failed .nav-foot,.load-failed .mobile-sticky,.load-failed .wa-float{display:none!important}
 .load-failed .menu-btn{display:none!important} /* the drawer needs script.js */
+
+/* ================= Phase 2: Meet STB Apps + floating shortcut ================= */
+.stb-apps{margin:var(--s5) 0 var(--s4);padding:clamp(1.25rem,3vw,2rem);border:1px solid var(--line);border-radius:var(--r-lg);background:linear-gradient(135deg,rgba(56,217,200,.06),rgba(139,92,246,.07) 60%,rgba(8,11,20,.2))}
+.stb-apps:empty{display:none}
+.sa-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s2) var(--s4);margin-bottom:var(--s3)}
+.sa-head>div{max-width:60ch}.sa-head .sub{margin:.5rem 0 0}
+.sa-head h2{margin:.35rem 0 0}
+.sa-cta{min-height:var(--tap)}
+.sa-soon{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .65rem;margin:0;max-width:34ch;font-size:.9rem;color:var(--muted)}
+.sa-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--s2);margin:0;padding:0;list-style:none}
+.sa-card{display:flex;gap:1rem;align-items:flex-start;padding:1.25rem}
+.sa-card h3{margin:0 0 .15rem;font-size:1.2rem}
+.sa-card p{margin:0 0 .6rem}
+.sa-tag{font-weight:600;color:var(--text)}
+.sa-card .tags{margin:0}
+/* Lettermark, not an app icon: real icons come from each app's project when it is released */
+.sa-mono{flex:0 0 52px;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font:700 1.45rem var(--font-head);color:#fff;background:linear-gradient(135deg,#38d9c8,#7c4df0)}
+
+.apps-float{position:fixed;z-index:50;right:calc(1.5rem + 4px);bottom:calc(1.5rem + 56px + .75rem);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;
+  background:linear-gradient(135deg,#7c4df0,#5b8def);box-shadow:0 4px 16px rgba(124,77,240,.45),0 2px 4px rgba(0,0,0,.25);transition:transform var(--t),box-shadow var(--t)}
+.apps-float[hidden]{display:none}
+.apps-float svg{width:22px;height:22px}
+.apps-float-label{position:absolute;right:calc(100% + .6rem);top:50%;transform:translateY(-50%);padding:.35rem .7rem;border-radius:999px;background:rgba(8,11,20,.92);border:1px solid var(--line);color:var(--text);font:600 .82rem var(--font-body);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity var(--t)}
+.apps-float:hover,.apps-float:focus-visible{transform:scale(1.08)}
+.apps-float:hover .apps-float-label,.apps-float:focus-visible .apps-float-label{opacity:1}
+html.menu-open .apps-float,html.lock .apps-float,.load-failed .apps-float{display:none}
+@media (max-width:700px){
+  /* No WhatsApp bubble on phones: the shortcut sits bottom-right, and moves above the quick bar when it shows */
+  .apps-float{right:max(1rem,env(safe-area-inset-right));bottom:calc(1rem + var(--safe-b));transition:transform var(--t),bottom .3s var(--ease)}
+  .mobile-sticky.ms-show~.apps-float{bottom:calc(48px + 1.2rem + var(--safe-b) + .75rem)} /* bar = 48px button + .6rem padding each side */
+}
+@media (prefers-reduced-motion:reduce){.apps-float{transition:none}}
