@@ -347,3 +347,13 @@ html.menu-open .apps-float,html.lock .apps-float,.load-failed .apps-float{displa
   .mobile-sticky.ms-show~.apps-float{bottom:calc(48px + 1.2rem + var(--safe-b) + .75rem)} /* bar = 48px button + .6rem padding each side */
 }
 @media (prefers-reduced-motion:reduce){.apps-float{transition:none}}
+
+/* STB Apps: four apps sit as a 2 x 2 grid on wide screens; each card links to its STB Apps page */
+@media (min-width:760px){.sa-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sa-card{position:relative}
+.sa-link{color:inherit;text-decoration:none}
+.sa-link::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.sa-link:focus-visible{outline:none}
+.sa-card:has(.sa-link:focus-visible){outline:2px solid var(--teal,#38d9c8);outline-offset:2px}
+.sa-card:has(.sa-link):hover{border-color:rgba(56,217,200,.4)}
+.sa-card .st-badge{white-space:normal}

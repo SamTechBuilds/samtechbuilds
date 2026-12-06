@@ -142,7 +142,7 @@
                  : `<p class="sa-soon"><span class="soon-tag">Coming soon</span>Downloads will be listed once each app has a signed release.</p>`}</div>
       <ul class="sa-grid">${A.apps.map((a) => `
         <li class="card sa-card spot"><span class="sa-mono" aria-hidden="true">${esc(a.name.charAt(0))}</span>
-          <div><p class="kind-row"><span class="kind">Android app</span>${badge(a.status)}</p><h3>${esc(a.name)}</h3><p class="sa-tag">${esc(a.tagline)}</p><p>${esc(a.desc)}</p>
+          <div><p class="kind-row"><span class="kind">Android app</span>${badge(a.status)}</p><h3>${A.live && a.slug ? `<a class="sa-link" href="${esc(A.url)}apps/${esc(a.slug)}/" target="_blank" rel="noopener">${esc(a.name)}<span class="sr-only"> on STB Apps (opens in a new tab)</span></a>` : esc(a.name)}</h3><p class="sa-tag">${esc(a.tagline)}</p><p>${esc(a.desc)}</p>
           ${lis(a.tags, "tags")}</div></li>`).join("")}</ul>`);
     const fab = $("#appsFloat");
     if (fab && A.live) { fab.href = A.url; fab.hidden = false; }
