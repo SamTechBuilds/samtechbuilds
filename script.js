@@ -1,6 +1,8 @@
 (() => {
   const S = window.SITE;
-  if (!S) { console.error("config.js failed to load"); return; }
+  // If config.js did not load, the content sections would stay empty and the scroll-reveal styles
+  // would keep the rest of the page invisible. Show the static page and a clear way to get in touch.
+  if (!S) { console.error("config.js failed to load"); window.STB_LOAD_FAILED && window.STB_LOAD_FAILED(); return; }
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -22,10 +24,13 @@
     tool: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/>',
     android: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3M9 6h6"/>',
     ai: '<path d="M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .7-.8 2-.8-2-2-.7 2-.8z"/>',
+    sheet: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>',
     pin: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
   };
   // Map older service names (links, bookmarks) to the current form options.
   const svcName = (v) => (S.serviceAliases && S.serviceAliases[v]) || v;
+  // One status vocabulary for every project and product (see SITE.statuses in config.js).
+  const badge = (st) => { const code = (S.statuses || {})[st]; return code ? `<span class="st-badge st-${code}"><i aria-hidden="true"></i>${esc(st)}</span>` : ""; };
   const icon = (k) => `<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ""}</svg></span>`;
   const PV = {
     dash: '<div class="mw"><div class="mw-top"><i></i><i></i><i></i></div><div class="mw-body"><div class="sk"><b></b><b></b><b></b></div><div class="bars"><b style="--h:40%"></b><b style="--h:70%"></b><b style="--h:52%"></b><b style="--h:88%"></b><b style="--h:62%"></b><b style="--h:80%"></b></div></div></div>',
@@ -43,7 +48,7 @@
     <article class="${cls}"><div class="pv${isClient ? " fp-pv" : ""}" aria-hidden="true">${PV[p.preview] || ""}</div>
       <div class="pbody">
       ${isClient ? '<span class="client-badge">Live Client Project</span>' : ""}
-      <p class="kind">${esc(p.kind)}</p><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
+      <p class="kind-row"><span class="kind">${esc(p.kind)}</span>${badge(p.status)}</p><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
       ${p.stats ? `<dl class="stats">${p.stats.map((s) => `<div><dd>${esc(s[0])}</dd><dt>${esc(s[1])}</dt></div>`).join("")}</dl>` : ""}
       ${lis(p.tags, "tags")}
       ${p.links.length ? `<div class="plinks">${p.links.map((l) => `<a class="btn btn-sm ${l.type === "code" ? "btn-ghost" : "btn-primary"}" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(l.label)}: ${esc(p.name)} (opens in a new tab)">${esc(l.label)}</a>`).join("")}</div>` : ""}
@@ -58,7 +63,7 @@
       <div class="compact-pv" aria-hidden="true">${PV[p.preview] || ""}</div>
       <div class="compact-body">
         ${isClient ? '<span class="client-badge">Client</span>' : ""}
-        <p class="kind">${esc(p.kind)}</p><h3>${esc(p.name)}</h3>
+        <p class="kind-row"><span class="kind">${esc(p.kind)}</span>${badge(p.status)}</p><h3>${esc(p.name)}</h3>
         <p class="compact-desc">${esc(p.desc)}</p>
         ${lis(p.tags.slice(0, 3), "tags")}
         ${p.links.length ? `<div class="plinks">${p.links.map((l) => `<a class="btn btn-sm btn-primary" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join("")}</div>` : ""}
@@ -84,7 +89,7 @@
   const liveBtn = (f) => `<a class="btn btn-primary btn-sm" href="${esc(f.url)}" target="_blank" rel="noopener noreferrer" aria-label="Live Demo: ${esc(f.name)} (opens in a new tab)">Live Demo</a>`;
   fill("featured", S.featured.map((f) => `
     <article class="fp reveal" style="--acc:${f.accent}">${pv(f, "Illustrative preview")}
-      <div class="fp-body"><p class="kind">${esc(f.label || "STB product")}</p><p class="fp-cat">${esc(f.category)}</p><h3>${esc(f.name)}</h3><p class="fp-tag">${esc(f.tagline)}</p><p>${esc(f.desc)}</p>
+      <div class="fp-body"><p class="kind-row"><span class="kind">${esc(f.label || "STB product")}</span>${badge(f.status)}</p><p class="fp-cat">${esc(f.category)}</p><h3>${esc(f.name)}</h3><p class="fp-tag">${esc(f.tagline)}</p><p>${esc(f.desc)}</p>
         ${lis(f.highlights, "ticks")}${lis(f.tech, "tags")}
         <div class="plinks">${liveBtn(f)}<button class="btn btn-ghost btn-sm" type="button" data-open="${f.key}" aria-label="Explore project: ${esc(f.name)}">Explore Project</button></div></div></article>`).join(""));
 
@@ -115,12 +120,30 @@
   // Process steps — inline compact version in About
   fill("process-inline", S.process.map((s) => `<li class="reveal"><span class="step-num"></span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join(""));
 
-  fill("pricing", S.pricing.items.map((i) => `
-    <article class="card pcard spot reveal"><p class="ptag">${esc(i.tag)}</p><h3 class="pname">${esc(i.name)}</h3><p class="pprice${/\d/.test(i.price) ? "" : " q"}">${esc(i.price)}</p><p class="pd">${esc(i.detail)}</p>
-      <a class="link" href="#contact" data-service="${esc(i.service)}">${esc(i.cta)}</a></article>`).join(""));
+  // Pricing: what each starting price includes, then one shared list of what is charged separately.
+  // (.pdesc, not .pd: .pd is the project-details dialog and its styles were leaking into these cards.)
+  fill("pricing", S.pricing.items.map((i) => {
+    const quote = !/\d/.test(i.price);
+    return `
+    <article class="card pcard spot reveal${quote ? " pcard-quote" : ""}"><p class="ptag">${esc(i.tag)}</p><h3 class="pname">${esc(i.name)}</h3><p class="pprice${quote ? " q" : ""}">${esc(i.price)}</p>
+      ${i.includes ? `<div class="pdesc"><p class="pinc-h">${quote ? "How it works" : "Includes"}</p>${lis(i.includes, "ticks pinc")}</div>` : i.detail ? `<p class="pdesc">${esc(i.detail)}</p>` : ""}
+      <a class="link" href="#contact" data-service="${esc(i.service)}">${esc(i.cta)}</a></article>`;
+  }).join(""));
   fill("pricing-note", esc(S.pricing.note));
+  fill("pricing-excludes", S.pricing.excludes ? `<p class="pex-h">Charged separately where applicable</p>${lis(S.pricing.excludes, "pex-list")}` : "");
   fill("faq", S.faq.map((f) => `<details class="faq reveal"><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join(""));
-  fill("footer-services", S.services.slice(0, 5).map((s) => `<li><a href="#services">${esc(s.title)}</a></li>`).join("") + `<li><a href="#services">All services</a></li>`);
+  // Footer "Explore": STB Apps is linked only once its site is live (SITE.stbApps.live).
+  const A = S.stbApps;
+  fill("footer-explore", [
+    `<li><a href="#stb-products">STB Products</a></li>`,
+    `<li><a href="/projects/ameer-ali/">Client Case Study</a></li>`,
+    `<li><a href="#prototypes">Prototypes</a></li>`,
+    A ? (A.live ? `<li><a href="${esc(A.url)}" target="_blank" rel="noopener">${esc(A.name)}<span class="sr-only"> (opens in a new tab)</span></a></li>`
+               : `<li class="f-soon"><span>${esc(A.name)}</span><span class="soon-tag">Coming soon</span></li>`) : "",
+  ].join(""));
+  // Enquiry form "Service required" options come from the same list as the service cards.
+  const svcSel = $("#service");
+  if (svcSel) svcSel.innerHTML = `<option value="">Not sure yet</option>${S.services.map((s) => `<option>${esc(s.title)}</option>`).join("")}<option>Additional services</option><option>Other</option>`;
 
   // ---------- Collapsible "See more" sections ----------
   const collapse = (containerSel, limit, label) => {
@@ -143,13 +166,15 @@
     });
   };
   collapse("[data-render='faq']", 4, "More questions");
-  collapse("[data-render='pricing']", 4, "See all pricing");
+  // On phones show the first plans and a "See all" toggle; on wider screens all plans fit the grid.
+  if (matchMedia("(max-width: 700px)").matches) collapse("[data-render='pricing']", 3, "See all pricing");
 
   // ---------- Contact details (single source: config.js) ----------
   const C = S.contact;
   $$("[data-email]").forEach((a) => { a.href = `mailto:${C.email}`; a.textContent = C.email; });
   $$("[data-email-btn]").forEach((a) => { a.href = `mailto:${C.email}`; });
   $$("[data-github]").forEach((a) => { a.href = C.github; });
+  $$("[data-github-studio]").forEach((a) => { a.href = C.githubStudio || C.github; });
   $$("[data-linkedin]").forEach((a) => { a.href = C.linkedin; });
   if (C.instagram) $$("[data-instagram]").forEach((a) => { a.href = C.instagram; });
   if (C.telegram) $$("[data-telegram]").forEach((a) => { a.href = C.telegram; });
@@ -169,6 +194,7 @@
     console.warn("WhatsApp number in config.js is still a placeholder — WhatsApp buttons are hidden.");
   }
   $("#year").textContent = new Date().getFullYear();
+  document.documentElement.classList.add("rendered"); // read by the load-failure check in index.html
 
   // ---------- Header, mobile menu ----------
   const header = $("#siteHeader"), btn = $("#menuBtn"), nav = $("#nav");

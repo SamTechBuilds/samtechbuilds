@@ -252,3 +252,66 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),
 @media (prefers-reduced-motion:reduce){.hero-copy .enter{animation:none}}
 .fallback-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:.75rem}
 .fallback-row .btn{min-height:var(--tap)}
+
+/* ================= Phase 1 (Dec 2026): status labels, pricing, footer, load fallback ================= */
+/* Status labels: one vocabulary (Live · Completed · In Development · Prototype · Coming Soon) */
+.kind-row{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .6rem;margin:0 0 .7rem}
+.kind-row .kind{margin:0}
+.st-live{color:#4fe0b0;background:rgba(56,217,160,.1);border-color:rgba(56,217,160,.35)}
+.st-live i{box-shadow:0 0 8px currentColor}
+.st-done{color:#7fb7ff;background:rgba(127,183,255,.08);border-color:rgba(127,183,255,.32)}
+.st-proto{color:var(--violet-hi);background:rgba(139,92,246,.1);border-color:rgba(139,92,246,.35)}
+.st-soon{color:#c3cad9;background:rgba(195,202,217,.06);border-color:rgba(195,202,217,.25)}
+.compact-body .kind-row{margin-bottom:.5rem}
+
+/* Services: when the last row would hold only two cards, they share it as two wide cards */
+@media (min-width:1101px){
+  .svc-grid>li:nth-child(4n+1):nth-last-child(2),.svc-grid>li:nth-child(4n+1):nth-last-child(2)+li{grid-column:span 2}
+}
+
+/* Pricing: what's included, a full-width custom-quote card, and a shared "charged separately" list */
+.pdesc{flex:1;font-size:.92rem}
+.pinc-h{margin:0 0 .45rem;font:600 max(.72rem,12px) var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ticks.pinc{margin:0 0 var(--s3);gap:.4rem}
+.ticks.pinc li{font-size:.9rem}
+.pcard .link{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:var(--tap)}
+.pcard-quote,.pcard-quote:nth-child(n){grid-column:1/-1}
+@media (min-width:701px){
+  .pcard-quote{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;grid-template-areas:"tag inc go" "name inc go" "price inc go";column-gap:var(--s4);align-items:center}
+  .pcard-quote .ptag{grid-area:tag;align-self:end}.pcard-quote .pname{grid-area:name;margin:.2rem 0}
+  .pcard-quote .pprice{grid-area:price;margin:0;align-self:start}.pcard-quote .pdesc{grid-area:inc}
+  .pcard-quote .ticks.pinc{margin:0}.pcard-quote .link{grid-area:go;margin:0;align-self:center}
+}
+.pex{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin:var(--s3) 0 var(--s3);padding:1rem 1.2rem;border:1px dashed rgba(195,202,217,.22);border-radius:var(--r-md);background:rgba(8,11,20,.35)}
+.pex:empty{display:none}
+.pex-h{margin:0;font:600 .9rem var(--font-head);color:var(--text)}
+.pex-list{display:flex;flex-wrap:wrap;gap:.4rem}
+.pex-list li{padding:.3rem .75rem;border:1px solid var(--line);border-radius:999px;font-size:.84rem;color:var(--muted)}
+
+/* Footer: Brand · Quick Links · Explore · Connect */
+.foot{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr))}
+.foot nav{display:block}
+.copy{margin:0 auto}
+.f-mail{overflow-wrap:anywhere}
+.f-soon{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;min-height:var(--tap);color:var(--muted)}
+.soon-tag{padding:.15rem .55rem;border:1px solid rgba(195,202,217,.25);border-radius:999px;font:600 max(.68rem,12px)/1.4 var(--font-body);letter-spacing:.04em;color:#c3cad9}
+@media (max-width:1000px){
+  .foot{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+  .fbrand{grid-column:1/-1}
+}
+@media (max-width:700px){
+  .foot{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3) var(--s2)}
+  .foot>div:last-child{grid-column:1/-1}
+  .foot>div:last-child ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s2)}
+  .foot>div:last-child li:last-child{grid-column:1/-1}
+}
+
+/* Load-failure fallback (index.html): static content stays readable, script-only parts step aside */
+.load-fail{padding:var(--s2) 0;background:rgba(255,209,102,.08);border-block:1px solid rgba(255,209,102,.3)}
+.load-fail-in p{margin:0}.load-fail-in p+p{margin-top:.75rem}
+.load-fail-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.lf-only{display:none}
+.load-failed .lf-only{display:block}
+.load-failed #stb-products,.load-failed #prototypes,.load-failed #services,.load-failed #pricing,.load-failed #faq,.load-failed .tech-marquee,
+.load-failed [data-render],.load-failed #enquiryForm,.load-failed .cta-row,.load-failed .contact-list,.load-failed .nav-foot,.load-failed .mobile-sticky,.load-failed .wa-float{display:none!important}
+.load-failed .menu-btn{display:none!important} /* the drawer needs script.js */

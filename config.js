@@ -7,6 +7,8 @@ window.SITE = {
     whatsapp: "917358680064",
     whatsappMessage: "Hi Sam Tech Builds, I'd like to discuss a project.",
     github: "https://github.com/MdSham1403",
+    // Footer "GitHub" link: the studio repository that Vercel deploys from.
+    githubStudio: "https://github.com/SamTechBuilds/samtechbuilds",
     linkedin: "https://www.linkedin.com/in/samtechbuilds/",
     instagram: "https://www.instagram.com/samtechbuilds/",
     telegram: "https://t.me/SamTechBuilds",
@@ -32,7 +34,11 @@ window.SITE = {
     { icon: "code", title: "Custom Software Development", examples: "Admin panels · Enquiry and customer management · Business tools",
       blurb: "Software shaped around how your business already works, scoped together before we build." },
     { icon: "pin", title: "Local SEO & Digital Business Setup", examples: "Google Business Profile · Basic SEO · Domain and email setup",
-      blurb: "Help local customers find you: a Google Business Profile, search basics and your online essentials set up properly." }
+      blurb: "Help local customers find you: a Google Business Profile, search basics and your online essentials set up properly." },
+    { icon: "sheet", title: "Excel Automation", examples: "Automated reports · Data cleaning · Python and Excel workflows",
+      blurb: "If your Excel reports repeat the same steps every week or month, those steps can usually be automated. Share a sample to see what is realistic." },
+    { icon: "app", title: "Business Application Development", examples: "Education centre, inventory and operations apps",
+      blurb: "Management applications for day-to-day operations, like the STB products above, built around your records, reports and team." }
   ],
   // Old form values → current service titles (keeps older links and bookmarks working).
   serviceAliases: {
@@ -41,6 +47,13 @@ window.SITE = {
     "Business Automation & Custom Software": "Custom Software Development", "API Integration": "API Integrations",
     "AI-powered Tool": "AI-Powered Solutions"
   },
+  // STB Apps (separate site). Keep live: false until apps.samtechbuilds.com is deployed and verified;
+  // until then it is shown as "Coming soon" and never linked.
+  stbApps: { name: "STB Apps", url: "https://apps.samtechbuilds.com/", live: false },
+
+  // Project status labels (one vocabulary everywhere): Live, Completed, In Development, Prototype, Coming Soon.
+  statuses: { "Live": "live", "Completed": "done", "In Development": "dev", "Prototype": "proto", "Coming Soon": "soon" },
+
   // Case-study slug → name shown when a visitor arrives from a case study (/?project=<slug>#contact).
   projectContext: { "ameer-ali": "S. Ameer Ali" },
 
@@ -49,7 +62,7 @@ window.SITE = {
 
   // Featured software products (live demos). Feature lists are the intended scope: delete anything the app does not actually do.
   featured: [
-    { key: "cf", label: "STB product · Live demo", accent: "#8b5cf6", name: "CentreFlow", category: "Education Management System",
+    { key: "cf", label: "STB product", status: "Live", accent: "#8b5cf6", name: "CentreFlow", category: "Education Management System",
       tagline: "Everything an education centre needs to manage its daily operations.",
       url: "https://centreflow.netlify.app/",
       desc: "A student and education centre management application that brings enquiries, admissions, student records, fees, attendance and reporting together.",
@@ -58,7 +71,7 @@ window.SITE = {
       highlights: ["Operational dashboard and KPIs", "Enquiry and follow-up tracking", "Enquiry-to-admission conversion", "Fee collection with partial payments", "Printable fee receipts", "Batch-wise attendance"],
       features: ["Operational dashboard and KPIs", "Student enquiry management", "Follow-up tracking", "Enquiry-to-admission conversion", "Student profiles and activity history", "Fee collection and partial payments", "Outstanding balance tracking", "Printable fee receipts", "Batch-wise attendance management", "Reports and CSV exports"],
       tech: ["React", "Vite", "TypeScript", "localStorage"] },
-    { key: "sp", label: "STB product · Live demo", accent: "#38d9c8", name: "StockPilot", category: "Inventory & Sales Management",
+    { key: "sp", label: "STB product", status: "Live", accent: "#38d9c8", name: "StockPilot", category: "Inventory & Sales Management",
       tagline: "Smarter inventory control. Simpler sales management.",
       url: "https://salesstockpilot.netlify.app/",
       desc: "A business inventory and sales application for managing products, suppliers, customers, stock movements, invoices and sales performance.",
@@ -67,7 +80,7 @@ window.SITE = {
       highlights: ["Business dashboard and KPIs", "Product and SKU management", "Stock-in, stock-out and adjustments", "Low-stock alerts", "Multi-item sales invoices", "Sales, inventory and profit reports"],
       features: ["Business dashboard and KPIs", "Product and SKU management", "Stock-in, stock-out and adjustments", "Inventory movement history", "Low-stock alerts", "Supplier management", "Customer management", "Multi-item sales invoices", "Payment tracking", "Invoice printing", "Sales, inventory and profit reports"],
       tech: ["React", "Vite", "TypeScript", "localStorage"] },
-    { key: "op", label: "STB product · Live demo", accent: "#7fb7ff", name: "OpsPulse MIS", category: "Operations Analytics & MIS Reporting",
+    { key: "op", label: "STB product", status: "Live", accent: "#7fb7ff", name: "OpsPulse MIS", category: "Operations Analytics & MIS Reporting",
       tagline: "Transform operational data into actionable business insights.",
       url: "https://opspulsemis.netlify.app/",
       desc: "An operations analytics and MIS reporting application that imports existing records, validates the data, analyses performance and generates reports.",
@@ -87,36 +100,36 @@ window.SITE = {
   // shown in the "Signature project" block above this list. Do not duplicate them here.
   // Status is part of "kind". Only live demo links that exist are listed. Confirm statuses before launch.
   projects: [
-    { featured: true, name: "UAM InsightX", kind: "Personal project · Prototype", preview: "dash",
+    { featured: true, name: "UAM InsightX", kind: "Personal project", status: "Prototype", preview: "dash",
       tags: ["Flask", "React"],
       desc: "Excel reporting and analytics dashboard that handles UAM operational reporting and visual insights.",
       stats: [["53,880", "Total records"], ["40,343", "Completed"], ["13,537", "Pending"]],
       links: [] },
-    { featured: true, name: "MoviezHub", kind: "Personal project · Live demo", preview: "stream",
+    { featured: true, name: "MoviezHub", kind: "Personal project", status: "Live", preview: "stream",
       tags: ["Django", "HLS", "Cloudinary", "Bunny"],
       desc: "Movie streaming web application using Cloudinary and Bunny for media storage and streaming infrastructure, with adaptive HLS playback.",
       links: [{ type: "live", label: "View Live Project", url: "https://moviezhub14.up.railway.app/" }] },
-    { featured: true, name: "BizFlow", kind: "Personal project · Prototype", preview: "flow",
+    { featured: true, name: "BizFlow", kind: "Personal project", status: "Prototype", preview: "flow",
       tags: ["React", "Vite", "Supabase"],
       desc: "Business workflow application designed to organise and manage business operations.",
       links: [] },
-    { featured: true, name: "UAM Connect", kind: "Personal project · In planning", preview: "mobile",
+    { featured: true, name: "UAM Connect", kind: "Personal project", status: "Coming Soon", preview: "mobile",
       tags: ["Progressive Web App", "React", "Supabase"],
       desc: "Private, mobile-first team coordination app focused on operational roles and internal communication.",
       links: [] },
-    { name: "Multiplayer Mini-Games Platform", kind: "Personal project · Live demo", preview: "grid",
+    { name: "Multiplayer Mini-Games Platform", kind: "Personal project", status: "Live", preview: "grid",
       tags: ["React", "Node.js", "Socket.io", "PostgreSQL"],
       desc: "Real-time multiplayer gaming platform with live game rooms, leaderboards, and an admin panel.",
       links: [{ type: "live", label: "View Live Project", url: "https://minigames-fawn-theta.vercel.app/" }] },
-    { name: "Multi-Tenant Restaurant SaaS", kind: "Personal project · Live demo", preview: "dash",
+    { name: "Multi-Tenant Restaurant SaaS", kind: "Personal project", status: "Live", preview: "dash",
       tags: ["Django", "React", "PostgreSQL"],
       desc: "POS and restaurant management system with multiple tenants, staff tracking, session ledgers, menu management, and table billing.",
       links: [{ type: "live", label: "View Live Project", url: "https://posprosystem.netlify.app/" }] },
-    { name: "TubeGrab — YouTube Downloader", kind: "Personal project · Live demo", preview: "stream",
+    { name: "TubeGrab — YouTube Downloader", kind: "Personal project", status: "Live", preview: "stream",
       tags: ["React", "Node.js", "yt-dlp"],
       desc: "Clean web UI for downloading YouTube videos in multiple formats, with an Express, yt-dlp and ffmpeg backend.",
       links: [{ type: "live", label: "View Live Project", url: "https://yttubegrab.netlify.app/" }] },
-    { name: "Ops Performance Tracker", kind: "Personal project · Live demo", preview: "dash",
+    { name: "Ops Performance Tracker", kind: "Personal project", status: "Live", preview: "dash",
       tags: ["React Context", "Recharts", "IndexedDB"],
       desc: "Operations analytics dashboard that reads large daily spreadsheet logs to flag SLA breaches and track turnaround time (TAT).",
       links: [{ type: "live", label: "View Live Project", url: "https://ituamdashboard.netlify.app/" }] }
@@ -141,15 +154,17 @@ window.SITE = {
 
   // Introductory prices and scope are editable here. Confirm the scope limits before launch.
   pricing: {
-    note: "Prices shown are starting estimates and may vary depending on project scope, features, integrations and custom requirements. A final quotation will be shared after understanding your needs. Domain, hosting, paid APIs, third-party subscriptions and additional services may incur separate charges where applicable.",
+    note: "Prices shown are starting estimates and may vary depending on project scope, features, integrations and custom requirements. A final quotation will be shared after understanding your needs.",
+    // Shown under the plans. Charged separately where applicable.
+    excludes: ["Domain", "Hosting", "Paid APIs", "Third-party subscriptions", "Additional services"],
     items: [
-      { name: "Landing Page", tag: "Web", service: "Websites & Web Applications", price: "From ₹4,499", detail: "One responsive page with an enquiry form. One revision round.", cta: "Get this started" },
-      { name: "Portfolio Website", tag: "Web", service: "Websites & Web Applications", price: "From ₹5,499", detail: "Up to five responsive pages. Two revision rounds.", cta: "Get this started" },
-      { name: "Business Website", tag: "Web", service: "Websites & Web Applications", price: "From ₹8,999", detail: "Up to eight pages, enquiry integration and basic SEO setup. Two revision rounds.", cta: "Get this started" },
-      { name: "Excel Dashboard / MIS", tag: "Analytics", service: "Business Dashboards & MIS", price: "From ₹2,999", detail: "Cleaned data, summary dashboard, charts and filters built on your Excel data.", cta: "Get this started" },
-      { name: "Custom Business Dashboard", tag: "Analytics", service: "Business Dashboards & MIS", price: "From ₹5,999", detail: "A web-based dashboard built around your data, reports and KPIs.", cta: "Get this started" },
-      { name: "Workflow Automation", tag: "Automation", service: "Business Process Automation", price: "From ₹4,999", detail: "Automates a repetitive manual process, such as reports or notifications, scoped around your workflow.", cta: "Get this started" },
-      { name: "Custom Web Application", tag: "Software", service: "Custom Software Development", price: "Custom Quote", detail: "Scoped after a requirements discussion.", cta: "Request a quote" }
+      { name: "Landing Page", tag: "Web", service: "Websites & Web Applications", price: "From ₹4,499", includes: ["One responsive page", "Enquiry form", "One revision round"], cta: "Get this started" },
+      { name: "Portfolio Website", tag: "Web", service: "Websites & Web Applications", price: "From ₹5,499", includes: ["Up to five responsive pages", "Two revision rounds"], cta: "Get this started" },
+      { name: "Business Website", tag: "Web", service: "Websites & Web Applications", price: "From ₹8,999", includes: ["Up to eight pages", "Enquiry integration", "Basic SEO setup", "Two revision rounds"], cta: "Get this started" },
+      { name: "Excel Dashboard / MIS", tag: "Analytics", service: "Business Dashboards & MIS", price: "From ₹2,999", includes: ["Data cleaning", "Summary dashboard", "Charts and filters", "Built on your Excel data"], cta: "Get this started" },
+      { name: "Custom Business Dashboard", tag: "Analytics", service: "Business Dashboards & MIS", price: "From ₹5,999", includes: ["Web-based dashboard", "Built around your data, reports and KPIs"], cta: "Get this started" },
+      { name: "Workflow Automation", tag: "Automation", service: "Business Process Automation", price: "From ₹4,999", includes: ["Automates a repetitive manual process", "Reports or notifications", "Scoped around your workflow"], cta: "Get this started" },
+      { name: "Custom Web Application", tag: "Software", service: "Custom Software Development", price: "Custom Quote", includes: ["Requirements discussion first", "Scope and price agreed before work starts"], cta: "Request a quote" }
     ]
   },
 
