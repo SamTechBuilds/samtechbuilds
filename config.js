@@ -56,13 +56,13 @@ window.SITE = {
     // Mirrors the STB Apps catalogue (apps.samtechbuilds.com). Statuses change only when a signed APK
     // release is verified there; downloads live on STB Apps, never here. "slug" builds the app-page link.
     apps: [
-      { name: "UnitWise", slug: "unitwise", status: "In Development", tagline: "Unit-price comparison for everyday shopping.",
+      { name: "UnitWise", slug: "unitwise", status: "Completed — Release verification pending", tagline: "Unit-price comparison for everyday shopping.",
         desc: "Compare unit prices while you shop, keep shopping lists and stay within your budget.",
         tags: ["Offline", "No ads", "English & Tamil"] },
       { name: "BillBuddy", slug: "billbuddy", status: "Completed — Release verification pending", tagline: "Bill reminders and payment tracking.",
         desc: "Due-date reminders, paid, pending and overdue tracking, recurring bills and spending summaries for electricity, water, gas, internet, mobile and other bills.",
         tags: ["No ads", "English & Tamil"] },
-      { name: "PaperLens", slug: "paperlens", status: "In Development", tagline: "Offline PDF scanner and document toolkit.",
+      { name: "PaperLens", slug: "paperlens", status: "Completed — Release verification pending", tagline: "Offline PDF scanner and document toolkit.",
         desc: "Scan, organise, manage and annotate documents, all offline.",
         tags: ["Offline", "No ads", "English & Tamil"] },
       { name: "StashMap", slug: "stashmap", status: "In Development", tagline: "Find anything. Remember everywhere.",
