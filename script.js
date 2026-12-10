@@ -132,9 +132,10 @@
       <a class="link" href="#contact" data-service="${esc(c.service)}">${esc(c.cta)}</a></article>`).join(""));
   fill("pricing-note", esc(P.intro));
   fill("pricing-tagline", P.tagline ? esc(P.tagline) : "");
+  const startRow = (r) => `<li><span class="prow-t"><b>${esc(r.name)}</b><small>${esc(r.detail)}</small></span><strong class="${quoteCls(r.price).trim()}">${esc(r.price)}</strong><a class="link" href="#contact" data-service="${esc(r.service)}">${/\d/.test(r.price) ? "Get started" : "Request a quote"}<span class="sr-only">: ${esc(r.name)}</span></a></li>`;
   fill("pricing-starters", P.starters ? `
-    <div class="pstart-h"><p class="pex-h">${esc(P.starters.title)}</p><p class="psub">${esc(P.starters.sub)}</p></div>
-    <ul class="pstart-list">${P.starters.items.map((r) => `<li><span class="prow-t"><b>${esc(r.name)}</b><small>${esc(r.detail)}</small></span><strong>${esc(r.price)}</strong><a class="link" href="#contact" data-service="${esc(r.service)}">Get started<span class="sr-only">: ${esc(r.name)}</span></a></li>`).join("")}</ul>` : "");
+    <div class="pstart-h"><p class="pex-h">${esc(P.starters.title)}</p></div>
+    ${P.starters.groups.map((g) => `<p class="pstart-g">${esc(g.label)}</p><ul class="pstart-list">${g.items.map(startRow).join("")}</ul>`).join("")}` : "");
   fill("pricing-excludes", `${P.note ? `<p class="ptrans">${esc(P.note)}</p>` : ""}${P.excludes ? `<div class="pex-row"><p class="pex-h">May be charged separately</p>${lis(P.excludes, "pex-list")}</div>` : ""}`);
   fill("faq", S.faq.map((f) => `<details class="faq reveal"><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join(""));
   // Footer "Explore": STB Apps is linked only once its site is live (SITE.stbApps.live).

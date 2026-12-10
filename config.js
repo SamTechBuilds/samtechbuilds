@@ -193,14 +193,19 @@ window.SITE = {
         includes: ["Custom B2B/B2C platforms", "Advanced e-commerce ecosystems", "Multi-role business applications", "Payment gateway integrations", "Custom automation", "Advanced administration systems", "Third-party integrations"],
         service: "Custom Software Development", cta: "Discuss your platform" }
     ],
-    // Smaller standalone jobs that already have verified starting prices.
+    // Smaller standalone jobs with verified starting prices, plus how dashboard work scales.
     starters: {
       title: "Dashboards & automation",
-      sub: "Standalone starting prices",
-      items: [
-        { name: "Excel Dashboard / MIS", detail: "Data cleaning, summary dashboard, charts and filters on your Excel data", price: "From ₹2,999", service: "Business Dashboards & MIS" },
-        { name: "Workflow Automation", detail: "Automates a repetitive manual process, with reports or notifications", price: "From ₹4,999", service: "Business Process Automation" },
-        { name: "Custom Business Dashboard", detail: "Web-based dashboard built around your data, reports and KPIs", price: "From ₹5,999", service: "Business Dashboards & MIS" }
+      groups: [
+        { label: "Standalone starting prices", items: [
+          { name: "Excel Dashboard / MIS", detail: "Data cleaning, summary dashboard, charts and filters on your Excel data", price: "From ₹2,999", service: "Business Dashboards & MIS" },
+          { name: "Workflow Automation", detail: "Automates a repetitive manual process, with reports or notifications", price: "From ₹4,999", service: "Business Process Automation" }
+        ] },
+        { label: "Dashboards by scope", items: [
+          { name: "Standalone Business Dashboard", detail: "A web-based dashboard on its own, built around your data, reports and KPIs", price: "From ₹5,999", service: "Business Dashboards & MIS" },
+          { name: "Advanced Business Applications with integrated dashboards", detail: "Dashboards built into a larger system, such as inventory, ordering or customer management", price: "Custom quotation", service: "Business Application Development" },
+          { name: "Enterprise Analytics & Reporting Platforms", detail: "Analytics and reporting across multiple teams, data sources and user roles", price: "Requirement-based quotation", service: "Custom Software Development" }
+        ] }
       ]
     },
     note: "Every project is different. Your quotation depends on functionality, technical complexity, integrations, design requirements and infrastructure. All projects receive a clearly defined scope and deliverables before development begins.",

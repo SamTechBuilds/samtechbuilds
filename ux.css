@@ -396,3 +396,6 @@ html.menu-open .apps-float,html.lock .apps-float,.load-failed .apps-float{displa
   .pstart-list li{grid-template-columns:1fr auto;grid-template-areas:"t p" "t go"}
   .prows li{align-items:flex-start}
 }
+.pstart-g{margin:.9rem 0 .1rem;font:600 max(.72rem,12px) var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pstart-h+.pstart-g{margin-top:.2rem}
+.pstart-list strong.q{white-space:normal;max-width:11rem;font-size:.9rem;line-height:1.3;color:var(--teal)}
