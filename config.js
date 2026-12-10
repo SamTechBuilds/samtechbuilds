@@ -173,24 +173,46 @@ window.SITE = {
     { title: "Deliver & Support", text: "Deploy the solution and provide agreed post-delivery support." }
   ],
 
-  // Introductory prices and scope are editable here. Confirm the scope limits before launch.
+  // Pricing. Starting prices are the verified figures; everything larger is quoted per project.
   pricing: {
-    note: "Prices shown are starting estimates and may vary depending on project scope, features, integrations and custom requirements. A final quotation will be shared after understanding your needs.",
+    intro: "From focused business websites to advanced custom software platforms, our pricing is tailored to your requirements, functionality and business goals. Start small, scale confidently.",
+    tagline: "Flexible solutions. Transparent pricing. Technology that scales.",
+    categories: [
+      { tag: "Category 1", name: "Business Websites", price: "From ₹4,499", sub: "Verified starting prices",
+        prices: [
+          { name: "Landing Page", detail: "One responsive page, enquiry form, one revision round", price: "From ₹4,499" },
+          { name: "Portfolio Website", detail: "Up to five responsive pages, two revision rounds", price: "From ₹5,499" },
+          { name: "Business Website", detail: "Up to eight pages, enquiry integration, basic SEO, two revision rounds", price: "From ₹8,999" }
+        ],
+        includes: ["Landing pages", "Business websites", "Portfolio websites", "Local business websites", "Basic SEO and contact integrations"],
+        service: "Websites & Web Applications", cta: "Get this started" },
+      { tag: "Category 2", name: "Business Applications & E-commerce", price: "Custom quotation", sub: "Based on project requirements",
+        includes: ["E-commerce websites", "Inventory management", "Customer management", "Business dashboards", "Booking and ordering systems", "API integrations"],
+        service: "Business Application Development", cta: "Request a quote" },
+      { tag: "Category 3", name: "Enterprise & Custom Platforms", price: "Requirement-based quotation", sub: "Scoped around your platform",
+        includes: ["Custom B2B/B2C platforms", "Advanced e-commerce ecosystems", "Multi-role business applications", "Payment gateway integrations", "Custom automation", "Advanced administration systems", "Third-party integrations"],
+        service: "Custom Software Development", cta: "Discuss your platform" }
+    ],
+    // Smaller standalone jobs that already have verified starting prices.
+    starters: {
+      title: "Dashboards & automation",
+      sub: "Standalone starting prices",
+      items: [
+        { name: "Excel Dashboard / MIS", detail: "Data cleaning, summary dashboard, charts and filters on your Excel data", price: "From ₹2,999", service: "Business Dashboards & MIS" },
+        { name: "Workflow Automation", detail: "Automates a repetitive manual process, with reports or notifications", price: "From ₹4,999", service: "Business Process Automation" },
+        { name: "Custom Business Dashboard", detail: "Web-based dashboard built around your data, reports and KPIs", price: "From ₹5,999", service: "Business Dashboards & MIS" }
+      ]
+    },
+    note: "Every project is different. Your quotation depends on functionality, technical complexity, integrations, design requirements and infrastructure. All projects receive a clearly defined scope and deliverables before development begins.",
     // Shown under the plans. Charged separately where applicable.
-    excludes: ["Domain", "Hosting", "Paid APIs", "Third-party subscriptions", "Additional services"],
-    items: [
-      { name: "Landing Page", tag: "Web", service: "Websites & Web Applications", price: "From ₹4,499", includes: ["One responsive page", "Enquiry form", "One revision round"], cta: "Get this started" },
-      { name: "Portfolio Website", tag: "Web", service: "Websites & Web Applications", price: "From ₹5,499", includes: ["Up to five responsive pages", "Two revision rounds"], cta: "Get this started" },
-      { name: "Business Website", tag: "Web", service: "Websites & Web Applications", price: "From ₹8,999", includes: ["Up to eight pages", "Enquiry integration", "Basic SEO setup", "Two revision rounds"], cta: "Get this started" },
-      { name: "Excel Dashboard / MIS", tag: "Analytics", service: "Business Dashboards & MIS", price: "From ₹2,999", includes: ["Data cleaning", "Summary dashboard", "Charts and filters", "Built on your Excel data"], cta: "Get this started" },
-      { name: "Custom Business Dashboard", tag: "Analytics", service: "Business Dashboards & MIS", price: "From ₹5,999", includes: ["Web-based dashboard", "Built around your data, reports and KPIs"], cta: "Get this started" },
-      { name: "Workflow Automation", tag: "Automation", service: "Business Process Automation", price: "From ₹4,999", includes: ["Automates a repetitive manual process", "Reports or notifications", "Scoped around your workflow"], cta: "Get this started" },
-      { name: "Custom Web Application", tag: "Software", service: "Custom Software Development", price: "Custom Quote", includes: ["Requirements discussion first", "Scope and price agreed before work starts"], cta: "Request a quote" }
-    ]
+    excludes: ["Domain", "Hosting", "Third-party subscriptions", "Payment gateway charges", "Paid APIs", "Ongoing maintenance"]
   },
 
   faq: [
     ["What types of websites do you build?", "Business websites, landing pages and portfolio websites, plus redesigns of existing sites. All are built to work on phones and desktops."],
+    ["Do you only offer affordable websites?", "No. Sam Tech Builds provides solutions for different business requirements and budgets, from affordable business websites to advanced custom applications, e-commerce platforms and enterprise solutions. Every project is quoted according to its scope and complexity."],
+    ["How is project pricing calculated?", "Pricing depends on features, design, integrations, infrastructure, development complexity and support requirements. We provide a detailed quotation before starting."],
+    ["Can you build a complete e-commerce platform?", "Yes. We develop e-commerce solutions with product catalogues, customer accounts, inventory, ordering, payment integrations and custom business workflows."],
     ["Can you create a website for my small business?", "Yes. Small businesses are a good fit. We start with what you need customers to do, such as call, enquire or visit, and build around that."],
     ["Do you build custom business applications?", "Yes. These include enquiry and customer management tools, admin dashboards and workflow apps. Scope and price are agreed after a requirements discussion."],
     ["Can you automate my Excel reporting?", "In most cases, yes. If your reports repeat the same steps each week or month, those steps can usually be automated. Share a sample and we will tell you what is realistic."],

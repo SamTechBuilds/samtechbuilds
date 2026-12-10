@@ -122,15 +122,20 @@
 
   // Pricing: what each starting price includes, then one shared list of what is charged separately.
   // (.pdesc, not .pd: .pd is the project-details dialog and its styles were leaking into these cards.)
-  fill("pricing", S.pricing.items.map((i) => {
-    const quote = !/\d/.test(i.price);
-    return `
-    <article class="card pcard spot reveal${quote ? " pcard-quote" : ""}"><p class="ptag">${esc(i.tag)}</p><h3 class="pname">${esc(i.name)}</h3><p class="pprice${quote ? " q" : ""}">${esc(i.price)}</p>
-      ${i.includes ? `<div class="pdesc"><p class="pinc-h">${quote ? "How it works" : "Includes"}</p>${lis(i.includes, "ticks pinc")}</div>` : i.detail ? `<p class="pdesc">${esc(i.detail)}</p>` : ""}
-      <a class="link" href="#contact" data-service="${esc(i.service)}">${esc(i.cta)}</a></article>`;
-  }).join(""));
-  fill("pricing-note", esc(S.pricing.note));
-  fill("pricing-excludes", S.pricing.excludes ? `<p class="pex-h">Charged separately where applicable</p>${lis(S.pricing.excludes, "pex-list")}` : "");
+  const P = S.pricing;
+  const quoteCls = (price) => (/\d/.test(price) ? "" : " q");
+  fill("pricing", P.categories.map((c) => `
+    <article class="card pcard pcat spot reveal${c.prices ? " pcat-priced" : ""}"><p class="ptag">${esc(c.tag)}</p><h3 class="pname">${esc(c.name)}</h3>
+      <p class="pprice${quoteCls(c.price)}">${esc(c.price)}</p>${c.sub ? `<p class="psub">${esc(c.sub)}</p>` : ""}
+      ${c.prices ? `<ul class="prows">${c.prices.map((r) => `<li><span class="prow-t"><b>${esc(r.name)}</b><small>${esc(r.detail)}</small></span><strong>${esc(r.price)}</strong></li>`).join("")}</ul>` : ""}
+      <div class="pdesc"><p class="pinc-h">${c.prices ? "Covers" : "Includes"}</p>${lis(c.includes, "ticks pinc")}</div>
+      <a class="link" href="#contact" data-service="${esc(c.service)}">${esc(c.cta)}</a></article>`).join(""));
+  fill("pricing-note", esc(P.intro));
+  fill("pricing-tagline", P.tagline ? esc(P.tagline) : "");
+  fill("pricing-starters", P.starters ? `
+    <div class="pstart-h"><p class="pex-h">${esc(P.starters.title)}</p><p class="psub">${esc(P.starters.sub)}</p></div>
+    <ul class="pstart-list">${P.starters.items.map((r) => `<li><span class="prow-t"><b>${esc(r.name)}</b><small>${esc(r.detail)}</small></span><strong>${esc(r.price)}</strong><a class="link" href="#contact" data-service="${esc(r.service)}">Get started<span class="sr-only">: ${esc(r.name)}</span></a></li>`).join("")}</ul>` : "");
+  fill("pricing-excludes", `${P.note ? `<p class="ptrans">${esc(P.note)}</p>` : ""}${P.excludes ? `<div class="pex-row"><p class="pex-h">May be charged separately</p>${lis(P.excludes, "pex-list")}</div>` : ""}`);
   fill("faq", S.faq.map((f) => `<details class="faq reveal"><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join(""));
   // Footer "Explore": STB Apps is linked only once its site is live (SITE.stbApps.live).
   const A = S.stbApps;
