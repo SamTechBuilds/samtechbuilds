@@ -373,20 +373,29 @@ html.menu-open .apps-float,html.lock .apps-float,.load-failed .apps-float{displa
 .sd-txt small{font-size:.76rem;color:var(--muted);line-height:1.25}
 
 /* ---------- Prototypes & side projects: one compact, uniform tile grid ----------
-   Each tile is small and identical in size (no giant "featured" blocks stacked full-width);
-   tapping a tile opens the full write-up in a dialog instead of laying it out inline. */
-.proto-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:var(--s2);margin:0;padding:0;list-style:none}
+   Each tile is the same size AND the same shape inside it: names/tags vary a lot in length
+   across these projects, so every variable row is capped to a fixed height (line-clamped name,
+   a one-row tag strip with a "+N" overflow chip) and a constant "Details" cue is pinned to the
+   bottom — tiles line up edge-to-edge instead of looking same-box-different-content. */
+.proto-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(192px,1fr));gap:var(--s2);margin:0;padding:0;list-style:none}
 .proto-card{padding:0;overflow:hidden}
-.proto-link{all:unset;display:flex;flex-direction:column;width:100%;box-sizing:border-box;cursor:pointer}
-.proto-pv{display:grid;place-items:center;padding:.9rem;min-height:92px;background:radial-gradient(circle at 25% 15%,rgba(139,92,246,.22),transparent 60%),#0a101d;border-bottom:1px solid var(--line)}
-.proto-pv .mw{width:78%;transform:scale(.8)}.proto-pv .mw-body{min-height:0}
-.proto-pv .phone{height:96px;width:76px}
-.proto-pv .player{height:46px}
-.proto-pv .bars{height:40px}
-.proto-pv .dots{grid-template-columns:repeat(3,32px);gap:.3rem}.proto-pv .dots b{height:32px}
-.proto-body{display:flex;flex-direction:column;gap:.35rem;padding:.85rem 1rem 1rem;text-align:left}
-.proto-name{font:600 1.02rem var(--font-head);letter-spacing:-.01em}
+.proto-link{all:unset;display:flex;flex-direction:column;width:100%;height:100%;box-sizing:border-box;cursor:pointer}
+.proto-pv{display:grid;place-items:center;padding:.65rem;min-height:68px;background:radial-gradient(circle at 25% 15%,rgba(139,92,246,.22),transparent 60%),#0a101d;border-bottom:1px solid var(--line)}
+.proto-pv .mw{width:78%;transform:scale(.62)}.proto-pv .mw-body{min-height:0}
+.proto-pv .phone{height:68px;width:54px}
+.proto-pv .player{height:34px}
+.proto-pv .bars{height:30px}
+.proto-pv .dots{grid-template-columns:repeat(3,24px);gap:.25rem}.proto-pv .dots b{height:24px}
+.proto-body{display:flex;flex-direction:column;flex:1;gap:.4rem;padding:.75rem .85rem .7rem;text-align:left}
+.proto-body .kind-row{margin:0}
+.proto-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.5em;font:600 .92rem/1.25 var(--font-head);letter-spacing:-.01em}
+.proto-tags{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.35rem;min-height:1.6rem}
+.proto-tags span{padding:.2rem .55rem;border:1px solid var(--line);border-radius:7px;background:rgba(8,11,20,.55);font:500 .72rem var(--font-body);color:#d6ddf0;white-space:nowrap}
+.proto-tags .more{background:rgba(124,77,240,.1);border-color:rgba(124,77,240,.3);color:var(--violet)}
+.proto-cue{display:flex;align-items:center;gap:.3rem;margin-top:auto;padding-top:.5rem;font:600 .72rem var(--font-body);letter-spacing:.02em;color:var(--muted);transition:color var(--t),gap var(--t)}
+.proto-cue svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .proto-card:hover{border-color:rgba(124,77,240,.4)}
+.proto-card:hover .proto-cue{color:var(--violet);gap:.5rem}
 .proto-card:has(.proto-link:focus-visible){outline:2px solid var(--violet);outline-offset:2px}
 
 /* ---------- Pricing: three categories, standalone starters, transparency ---------- */

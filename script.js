@@ -42,8 +42,13 @@
 
   // Compact prototype tile — small, uniform, opens full details in a dialog instead of being
   // laid out inline (keeps the "Prototypes and side projects" section light, not stacked/heavy).
+  // Content lengths vary a lot between projects (name, tag count), so every variable part is
+  // capped/clamped to a fixed height here and a constant footer row is pinned to the bottom —
+  // that's what makes same-size tiles also look uniform on the inside.
   const protoTile = (p) => {
     const isClient = p.client === true;
+    const shownTags = p.tags.slice(0, 2);
+    const extra = p.tags.length - shownTags.length;
     return `
     <li class="card spot proto-card${isClient ? " client-highlight" : ""}" data-open-proto="${esc(p.key)}">
       <button type="button" class="proto-link" aria-label="View details: ${esc(p.name)}">
@@ -52,7 +57,8 @@
           ${isClient ? '<span class="client-badge">Client</span>' : ""}
           <span class="kind-row"><span class="kind">${esc(p.kind)}</span>${badge(p.status)}</span>
           <b class="proto-name">${esc(p.name)}</b>
-          ${lis(p.tags.slice(0, 3), "tags")}
+          <span class="proto-tags">${shownTags.map((t) => `<span>${esc(t)}</span>`).join("")}${extra > 0 ? `<span class="more">+${extra}</span>` : ""}</span>
+          <span class="proto-cue" aria-hidden="true">Details<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
         </span>
       </button>
     </li>`;
