@@ -21,8 +21,13 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://www.samtechbuilds.com/og-banner.jpg" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <!-- Google Search's favicon crawler wants a stable, directly-fetchable square icon that is a
+       multiple of 48px (it uses a separate, stricter check than browser tabs); 192x192 and 512x512
+       cover that. Keep these URLs unchanged across deploys. -->
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="apple-mobile-web-app-title" content="STB" />
@@ -137,12 +142,13 @@
     <div class="head reveal work-group" id="stb-products"><p class="eyebrow">STB products</p><h2 id="projects-h">Software That Solves Real Business Problems.</h2><p class="sub">Business products designed and built by Sam Tech Builds. Each one has a live demo you can open in your browser.</p></div>
     <div class="fps" data-render="featured"></div>
     <section class="stb-apps reveal" id="stb-apps" aria-labelledby="stb-apps-h" data-render="stb-apps"></section>
-    <div class="head reveal work-group work-group-sm" id="prototypes"><p class="eyebrow">Personal &amp; experimental</p><h2 id="lab-h" class="h-sm">Prototypes and side projects.</h2><p class="sub">Independent builds that show the range of technology we work with. Labels show each one's status.</p></div>
-    <div class="projects" data-render="projects-featured"></div>
-    <div class="more-scroll" data-render="projects-more" role="region" aria-labelledby="lab-h" tabindex="0"></div>
+    <section class="stb-apps stb-demo reveal" id="stb-demo-sec" aria-labelledby="stb-demo-h" data-render="stb-demo"></section>
+    <div class="head reveal work-group work-group-sm" id="prototypes"><p class="eyebrow">Personal &amp; experimental</p><h2 id="lab-h" class="h-sm">Prototypes and side projects.</h2><p class="sub">Independent builds that show the range of technology we work with — tap one for details.</p></div>
+    <ul class="proto-grid" data-render="projects-grid" aria-labelledby="lab-h"></ul>
   </div></section>
 
   <dialog id="pd" class="pd" aria-labelledby="pd-t"><div class="pd-in"><button class="pd-x" type="button" id="pdClose" aria-label="Close project details">&times;</button><div id="pd-body"></div></div></dialog>
+  <dialog id="ppd" class="pd" aria-labelledby="ppd-t"><div class="pd-in"><button class="pd-x" type="button" id="ppdClose" aria-label="Close prototype details">&times;</button><div id="ppd-body"></div></div></dialog>
 
   <!-- ===== SERVICES ===== -->
   <section class="section alt" id="services" aria-labelledby="services-h"><div class="container">

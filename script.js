@@ -40,34 +40,22 @@
     grid: '<div class="dots"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>',
   };
 
-  // Project card — adds client-highlight class for client projects
-  const projectCard = (p) => {
-    const isClient = p.client === true;
-    const cls = isClient ? "card proj spot reveal client-highlight" : "card proj spot reveal";
-    return `
-    <article class="${cls}"><div class="pv${isClient ? " fp-pv" : ""}" aria-hidden="true">${PV[p.preview] || ""}</div>
-      <div class="pbody">
-      ${isClient ? '<span class="client-badge">Live Client Project</span>' : ""}
-      <p class="kind-row"><span class="kind">${esc(p.kind)}</span>${badge(p.status)}</p><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
-      ${p.stats ? `<dl class="stats">${p.stats.map((s) => `<div><dd>${esc(s[0])}</dd><dt>${esc(s[1])}</dt></div>`).join("")}</dl>` : ""}
-      ${lis(p.tags, "tags")}
-      ${p.links.length ? `<div class="plinks">${p.links.map((l) => `<a class="btn btn-sm ${l.type === "code" ? "btn-ghost" : "btn-primary"}" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(l.label)}: ${esc(p.name)} (opens in a new tab)">${esc(l.label)}</a>`).join("")}</div>` : ""}
-      </div></article>`;
-  };
-
-  // Compact project card for horizontal scroll
-  const compactCard = (p) => {
+  // Compact prototype tile — small, uniform, opens full details in a dialog instead of being
+  // laid out inline (keeps the "Prototypes and side projects" section light, not stacked/heavy).
+  const protoTile = (p) => {
     const isClient = p.client === true;
     return `
-    <article class="card spot compact-proj${isClient ? " client-highlight" : ""}">
-      <div class="compact-pv" aria-hidden="true">${PV[p.preview] || ""}</div>
-      <div class="compact-body">
-        ${isClient ? '<span class="client-badge">Client</span>' : ""}
-        <p class="kind-row"><span class="kind">${esc(p.kind)}</span>${badge(p.status)}</p><h3>${esc(p.name)}</h3>
-        <p class="compact-desc">${esc(p.desc)}</p>
-        ${lis(p.tags.slice(0, 3), "tags")}
-        ${p.links.length ? `<div class="plinks">${p.links.map((l) => `<a class="btn btn-sm btn-primary" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join("")}</div>` : ""}
-      </div></article>`;
+    <li class="card spot proto-card${isClient ? " client-highlight" : ""}" data-open-proto="${esc(p.key)}">
+      <button type="button" class="proto-link" aria-label="View details: ${esc(p.name)}">
+        <span class="proto-pv" aria-hidden="true">${PV[p.preview] || ""}</span>
+        <span class="proto-body">
+          ${isClient ? '<span class="client-badge">Client</span>' : ""}
+          <span class="kind-row"><span class="kind">${esc(p.kind)}</span>${badge(p.status)}</span>
+          <b class="proto-name">${esc(p.name)}</b>
+          ${lis(p.tags.slice(0, 3), "tags")}
+        </span>
+      </button>
+    </li>`;
   };
 
   // Services: each card is ONE link (single action) that opens the form with the service preselected.
@@ -106,11 +94,26 @@
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener("close", () => document.documentElement.classList.remove("lock"));
 
-  // Featured project cards (top ones with client highlight)
-  fill("projects-featured", S.projects.filter((p) => p.featured).map(projectCard).join(""));
-
-  // More projects — horizontal scroll strip
-  fill("projects-more", S.projects.filter((p) => !p.featured).map(compactCard).join(""));
+  // Prototypes and side projects — one compact grid; each tile opens full details in a dialog
+  // rather than laying everything out inline (keeps this section light, not a stack of big cards).
+  fill("projects-grid", S.projects.map(protoTile).join(""));
+  const pdlg = $("#ppd");
+  const openProto = (k) => {
+    const p = S.projects.find((x) => x.key === k); if (!p || !pdlg.showModal) return;
+    const isClient = p.client === true;
+    $("#ppd-body").innerHTML = `<div class="pd-txt"><p class="kind">${esc(p.kind)}</p>
+      <h3 id="ppd-t">${esc(p.name)}</h3>${badge(p.status)}
+      ${isClient ? '<p class="client-badge" style="margin-top:.5rem">Live Client Project</p>' : ""}
+      ${sec("Overview", `<p>${esc(p.desc)}</p>`)}
+      ${p.stats ? sec("By the numbers", `<dl class="stats">${p.stats.map((s) => `<div><dd>${esc(s[0])}</dd><dt>${esc(s[1])}</dt></div>`).join("")}</dl>`) : ""}
+      ${sec("Technology", lis(p.tags, "tags"))}
+      <div class="plinks">${p.links.map((l) => `<a class="btn btn-sm ${l.type === "code" ? "btn-ghost" : "btn-primary"}" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(l.label)}: ${esc(p.name)} (opens in a new tab)">${esc(l.label)}</a>`).join("")}<button class="btn btn-ghost btn-sm" type="button" data-close>Close</button></div></div>`;
+    pdlg.showModal(); document.documentElement.classList.add("lock"); pdlg.scrollTop = 0;
+  };
+  document.addEventListener("click", (e) => { const o = e.target.closest("[data-open-proto]"); if (o) openProto(o.dataset.openProto); if (e.target.closest("#ppd [data-close]")) pdlg.close(); });
+  $("#ppdClose").addEventListener("click", () => pdlg.close());
+  pdlg.addEventListener("click", (e) => { if (e.target === pdlg) pdlg.close(); });
+  pdlg.addEventListener("close", () => document.documentElement.classList.remove("lock"));
 
   // ---------- Tech marquee — all skills flattened ----------
   const allTech = S.skills.flatMap((g) => g.items);
@@ -153,9 +156,27 @@
     const fab = $("#appsFloat");
     if (fab && A.live) { fab.href = A.url; fab.hidden = false; }
   }
+  // "Explore Our Industry Solutions": one showroom CTA plus a dense tile grid, each tile a direct
+  // link to its demo — intentionally lighter than a full card (16 of them would be heavy inline).
+  const D = S.stbDemo;
+  if (D && D.demos) {
+    fill("stb-demo", `
+      <div class="sa-head"><div><p class="eyebrow">STB Industry Demo Platform</p><h2 id="stb-demo-h" class="h-sm">${esc(D.tagline)}</h2><p class="sub">${esc(D.intro)}</p></div>
+        ${D.live ? `<a class="btn btn-ghost sa-cta" href="${esc(D.url)}" target="_blank" rel="noopener">Explore All Demos<span class="sr-only"> (opens in a new tab)</span> <span aria-hidden="true">→</span></a>`
+                 : `<p class="sa-soon"><span class="soon-tag">Coming soon</span>Live demos will be listed once the platform is deployed.</p>`}</div>
+      <ul class="sd-grid">${D.demos.map((d) => `
+        <li class="sd-card" style="--acc:${esc(d.accent)}">
+          ${D.live ? `<a class="sd-link" href="${esc(D.url).replace(/\/$/, "")}${esc(d.route)}" target="_blank" rel="noopener">` : `<span class="sd-link">`}
+          <span class="sd-mono" aria-hidden="true">${esc(d.name.charAt(0))}</span>
+          <span class="sd-txt"><b>${esc(d.name)}</b><small>${esc(d.industry)}</small></span>
+          ${D.live ? `<span class="sr-only"> demo (opens in a new tab)</span></a>` : `</span>`}
+        </li>`).join("")}</ul>`);
+  }
   fill("footer-explore", [
     `<li><a href="#stb-products">STB Products</a></li>`,
     `<li><a href="/projects/ameer-ali/">Client Case Study</a></li>`,
+    D ? (D.live ? `<li><a href="${esc(D.url)}" target="_blank" rel="noopener">${esc(D.name)}<span class="sr-only"> (opens in a new tab)</span></a></li>`
+               : `<li class="f-soon"><span>${esc(D.name)}</span><span class="soon-tag">Coming soon</span></li>`) : "",
     `<li><a href="#prototypes">Prototypes</a></li>`,
     A ? (A.live ? `<li><a href="${esc(A.url)}" target="_blank" rel="noopener">${esc(A.name)}<span class="sr-only"> (opens in a new tab)</span></a></li>`
                : `<li class="f-soon"><span>${esc(A.name)}</span><span class="soon-tag">Coming soon</span></li>`) : "",

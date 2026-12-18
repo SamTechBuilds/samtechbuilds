@@ -71,6 +71,33 @@ window.SITE = {
     ]
   },
 
+  // STB Industry Demo Platform (separate site, stb-demo). One showroom, 16 live interactive demos,
+  // one per industry. Keep live: false until the platform is deployed; until then shown as "Coming soon".
+  stbDemo: {
+    name: "STB Industry Demo Platform", url: "https://stb-demo-five.vercel.app/", live: true,
+    tagline: "See your industry, live, before you commit to a build.",
+    intro: "16 interactive demo applications, one per industry, each with a public storefront and an admin dashboard — a fast way to see what a custom STB application could look like for your business.",
+    // Mirrors src/showroom/data/demoRegistry.ts in the stb-demo repo. "route" builds the direct demo link.
+    demos: [
+      { name: "AutoParts Pro", route: "/auto-parts", industry: "Automotive Parts & Accessories", accent: "#e06b20" },
+      { name: "MotorDealer", route: "/motor-dealer", industry: "Vehicle Sales & Dealership", accent: "#c0392b" },
+      { name: "IndustryConnect", route: "/manufacturing", industry: "Manufacturing & Industrial Supply", accent: "#e8540c" },
+      { name: "TradeLink B2B", route: "/wholesale", industry: "Wholesale & Distribution", accent: "#0f766e" },
+      { name: "RetailSphere", route: "/retail", industry: "Retail & Consumer Goods", accent: "#7c3aed" },
+      { name: "ClinicFlow", route: "/clinic", industry: "Medical Clinic & Practice", accent: "#0891b2" },
+      { name: "LabConnect", route: "/lab", industry: "Diagnostic Laboratory", accent: "#059669" },
+      { name: "EduManage", route: "/education", industry: "Educational Institution", accent: "#2563eb" },
+      { name: "SkillBridge", route: "/training", industry: "Professional Training & Courses", accent: "#d97706" },
+      { name: "PropertyHub", route: "/real-estate", industry: "Real Estate & Property", accent: "#b45309" },
+      { name: "BuildCraft", route: "/construction", industry: "Construction & Project Management", accent: "#a16207" },
+      { name: "FoodOrder", route: "/food", industry: "Restaurant & Food Delivery", accent: "#dc2626" },
+      { name: "StayBook", route: "/hospitality", industry: "Hotels & Accommodation", accent: "#9333ea" },
+      { name: "ProConnect", route: "/professional", industry: "Professional Services & Consulting", accent: "#475569" },
+      { name: "ServiceTrack", route: "/operations", industry: "Field Service & Operations", accent: "#0369a1" },
+      { name: "TravelMate", route: "/travel", industry: "Travel & Tourism", accent: "#0d9488" }
+    ]
+  },
+
   // Project status labels (one vocabulary everywhere): Live, Completed, In Development, Prototype, Coming Soon.
   statuses: { "Live": "live", "Completed": "done", "In Development": "dev", "Prototype": "proto", "Coming Soon": "soon",
     "Completed — Release verification pending": "done" },
@@ -121,36 +148,36 @@ window.SITE = {
   // shown in the "Signature project" block above this list. Do not duplicate them here.
   // Status is part of "kind". Only live demo links that exist are listed. Confirm statuses before launch.
   projects: [
-    { featured: true, name: "UAM InsightX", kind: "Personal project", status: "Prototype", preview: "dash",
+    { key: "uam-insightx", featured: true, name: "UAM InsightX", kind: "Personal project", status: "Prototype", preview: "dash",
       tags: ["Flask", "React"],
       desc: "Excel reporting and analytics dashboard that handles UAM operational reporting and visual insights.",
       stats: [["53,880", "Total records"], ["40,343", "Completed"], ["13,537", "Pending"]],
       links: [] },
-    { featured: true, name: "MoviezHub", kind: "Personal project", status: "Live", preview: "stream",
+    { key: "moviezhub", featured: true, name: "MoviezHub", kind: "Personal project", status: "Live", preview: "stream",
       tags: ["Django", "HLS", "Cloudinary", "Bunny"],
       desc: "Movie streaming web application using Cloudinary and Bunny for media storage and streaming infrastructure, with adaptive HLS playback.",
       links: [{ type: "live", label: "View Live Project", url: "https://moviezhub14.up.railway.app/" }] },
-    { featured: true, name: "BizFlow", kind: "Personal project", status: "Prototype", preview: "flow",
+    { key: "bizflow", featured: true, name: "BizFlow", kind: "Personal project", status: "Prototype", preview: "flow",
       tags: ["React", "Vite", "Supabase"],
       desc: "Business workflow application designed to organise and manage business operations.",
       links: [] },
-    { featured: true, name: "UAM Connect", kind: "Personal project", status: "Coming Soon", preview: "mobile",
+    { key: "uam-connect", featured: true, name: "UAM Connect", kind: "Personal project", status: "Coming Soon", preview: "mobile",
       tags: ["Progressive Web App", "React", "Supabase"],
       desc: "Private, mobile-first team coordination app focused on operational roles and internal communication.",
       links: [] },
-    { name: "Multiplayer Mini-Games Platform", kind: "Personal project", status: "Live", preview: "grid",
+    { key: "minigames", name: "Multiplayer Mini-Games Platform", kind: "Personal project", status: "Live", preview: "grid",
       tags: ["React", "Node.js", "Socket.io", "PostgreSQL"],
       desc: "Real-time multiplayer gaming platform with live game rooms, leaderboards, and an admin panel.",
       links: [{ type: "live", label: "View Live Project", url: "https://minigames-fawn-theta.vercel.app/" }] },
-    { name: "Multi-Tenant Restaurant SaaS", kind: "Personal project", status: "Live", preview: "dash",
+    { key: "pospro", name: "Multi-Tenant Restaurant SaaS", kind: "Personal project", status: "Live", preview: "dash",
       tags: ["Django", "React", "PostgreSQL"],
       desc: "POS and restaurant management system with multiple tenants, staff tracking, session ledgers, menu management, and table billing.",
       links: [{ type: "live", label: "View Live Project", url: "https://posprosystem.netlify.app/" }] },
-    { name: "TubeGrab — YouTube Downloader", kind: "Personal project", status: "Live", preview: "stream",
+    { key: "tubegrab", name: "TubeGrab — YouTube Downloader", kind: "Personal project", status: "Live", preview: "stream",
       tags: ["React", "Node.js", "yt-dlp"],
       desc: "Clean web UI for downloading YouTube videos in multiple formats, with an Express, yt-dlp and ffmpeg backend.",
       links: [{ type: "live", label: "View Live Project", url: "https://yttubegrab.netlify.app/" }] },
-    { name: "Ops Performance Tracker", kind: "Personal project", status: "Live", preview: "dash",
+    { key: "ops-tracker", name: "Ops Performance Tracker", kind: "Personal project", status: "Live", preview: "dash",
       tags: ["React Context", "Recharts", "IndexedDB"],
       desc: "Operations analytics dashboard that reads large daily spreadsheet logs to flag SLA breaches and track turnaround time (TAT).",
       links: [{ type: "live", label: "View Live Project", url: "https://ituamdashboard.netlify.app/" }] }
