@@ -9,7 +9,7 @@ The website presents our services, projects, technical skills, pricing, and cont
 ## 🌐 Website
 
 **Brand:** Sam Tech Builds  
-**Website:** https://samtechbuilds.netlify.app
+**Website:** https://samtechbuilds.com
 
 ## ✨ Features
 
