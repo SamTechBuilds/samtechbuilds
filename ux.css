@@ -446,35 +446,36 @@ html.menu-open .apps-float,html.lock .apps-float,.load-failed .apps-float{displa
   /* STB products: shorter preview, tighter type, 3 highlights, buttons side by side.
      Full description, features and tech stay one tap away in "Explore Project". */
   .fps{gap:var(--s2)}
-  .fp{gap:.85rem;padding:.85rem}
-  .fp-pv{aspect-ratio:16/7}
+  .fp{gap:.7rem;padding:.75rem}
+  .fp-pv{aspect-ratio:16/5}
   .fp-note{display:none}
-  .fp-body .kind-row{margin:0 0 .35rem}
+  .fp-body .kind-row{margin:0 0 .25rem}
+  .fp .kind{display:none}
   .fp-cat{margin:0 0 .15rem;font-size:.85rem}
-  .fp h3{margin:0 0 .3rem;font-size:1.45rem}
-  .fp-tag{margin:0 0 .4rem;font-size:.95rem;line-height:1.45}
+  .fp h3{margin:0 0 .2rem;font-size:1.3rem}
+  .fp-tag{margin:0 0 .3rem;font-size:.9rem;line-height:1.4}
   .fp-body>p:not([class]){margin:0;font-size:.88rem;line-height:1.55;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .fp-body .ticks{margin:.7rem 0 .8rem;gap:.3rem}
+  .fp-body .ticks{display:none}
   .fp-body .ticks li{font-size:.86rem}
   .fp .ticks li:nth-child(n+4){display:none}
   .fp-body .tags{display:none}
-  .fp .plinks{flex-wrap:nowrap;gap:.5rem}
-  .fp .plinks .btn{flex:1 1 0;min-width:0;min-height:44px;padding:.45rem .6rem;font-size:.86rem;line-height:1.2;white-space:normal;text-align:center}
+  .fp .plinks{flex-wrap:nowrap;gap:.5rem;margin-top:.7rem}
+  .fp .plinks .btn{flex:1 1 0;min-width:0;min-height:42px;padding:.4rem .6rem;font-size:.84rem;line-height:1.2;white-space:normal;text-align:center}
   .fp .plinks .sig-trigger-icon{display:none}
 
   /* STB Apps: one compact row per app. Description trimmed to two lines; badge on its own line. */
   .stb-apps{padding:1.1rem 1rem}
   .sa-head{margin-bottom:var(--s2)}
   .sa-head .sub{font-size:.92rem}
-  .sa-grid{gap:.6rem}
-  .sa-card{gap:.8rem;padding:.85rem .9rem}
-  .sa-mono{flex:0 0 42px;width:42px;height:42px;border-radius:12px;font-size:1.15rem}
+  .sa-grid{gap:.5rem}
+  .sa-card{gap:.7rem;padding:.7rem .8rem;align-items:center}
+  .sa-mono{flex:0 0 38px;width:38px;height:38px;border-radius:11px;font-size:1.05rem}
   .sa-card>div{min-width:0;flex:1}
-  .sa-card .kind-row{margin:0 0 .3rem}
+  .sa-card .kind-row{margin:0 0 .2rem}
   .sa-card .kind{display:none}
-  .sa-card .st-badge{white-space:normal;max-width:100%;text-transform:none;letter-spacing:0;font-size:12px;line-height:1.3;padding:.18rem .55rem}
-  .sa-card h3{font-size:1.08rem;margin:0}
-  .sa-tag{margin:.1rem 0 .25rem;font-size:.88rem;line-height:1.4}
-  .sa-card p:not([class]){margin:0;font-size:.84rem;line-height:1.5;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .sa-card .st-badge{white-space:normal;max-width:100%;text-transform:none;letter-spacing:0;font-size:11.5px;line-height:1.25;padding:.12rem .5rem}
+  .sa-card h3{font-size:1rem;margin:0}
+  .sa-tag{margin:.05rem 0 0;font-size:.84rem;line-height:1.35;font-weight:500;color:var(--muted)}
+  .sa-card p:not([class]){display:none}
   .sa-card .tags{display:none}
 }
