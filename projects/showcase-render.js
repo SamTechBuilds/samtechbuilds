@@ -89,8 +89,13 @@
     <p class="fpj-meta"><span class="fpj-num">Project ${esc(p.id)}</span>${StatusBadge(p)}<span class="fpj-type">${esc(p.type)}</span></p>
     <h3 id="fpj-${esc(p.slug)}">${esc(p.name)}</h3>
     <p class="fpj-cat">${esc(p.category)}</p>
-    <p>${esc(p.summary)}</p>
-    <ul class="fpj-hl">${p.highlights.map((h) => `<li>${icon("check")}${esc(h)}</li>`).join("")}</ul>
+    <dl class="fpj-facts">
+      <div><dt>Client</dt><dd>${esc(p.client)} · ${esc(p.industry.split(" / ").pop())}, ${esc(p.location)}</dd></div>
+      ${p.challenge && p.challenge.intro ? `<div><dt>Problem</dt><dd>${esc(p.challenge.intro)}</dd></div>` : ""}
+      <div><dt>Solution</dt><dd>${esc(p.summary)}</dd></div>
+      ${p.tech && p.tech.length ? `<div><dt>Technology</dt><dd>${p.tech.map((t) => esc(t[0])).join(" · ")}</dd></div>` : ""}
+      ${p.results && p.results.length ? `<div><dt>Results</dt><dd>${p.results.map(esc).join(" · ")}</dd></div>` : ""}
+    </dl>
     <div class="fpj-cta">
       <a class="btn btn-primary btn-arrow" href="/projects/${esc(p.slug)}/">View Case Study</a>
       <a class="btn btn-ghost" href="${esc(p.liveUrl)}" target="_blank" rel="noopener" aria-label="View live website: ${esc(p.shortName)} (opens in a new tab)">View Live Website ${icon("ext")}</a>
@@ -105,9 +110,9 @@
     return `
 <div class="fw" id="featured-work">
   <div class="fw-head reveal">
-    <p class="eyebrow">Signature project</p>
-    <h2 id="fw-h">Real Businesses. Thoughtful Technology. Measurable Experiences.</h2>
-    <p class="sub">From business websites to custom digital platforms, we build practical technology that helps businesses move forward.</p>
+    <p class="eyebrow"><span class="ix">05</span>Client work</p>
+    <h2 id="fw-h">Client work &amp; case studies.</h2>
+    <p class="sub">Genuine client implementations, kept separate from our own products. Each case study covers the business, the problem, what we built and the technology behind it.</p>
   </div>
   ${list.map(FeaturedProject).join("")}
 </div>`;
@@ -120,7 +125,7 @@
 <section class="cs-hero" id="top" aria-labelledby="cs-title">
   <div class="container cs-hero-grid">
     <div class="cs-hero-copy">
-      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#projects">Projects</a></li><li aria-current="page">Project ${esc(p.id)}</li></ol></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#client-work">Client Work</a></li><li aria-current="page">Project ${esc(p.id)}</li></ol></nav>
       <p class="cs-labels"><span class="cs-label">Project ${esc(p.id)}</span><span class="cs-label">${esc(p.industry.split(" / ")[0])}</span><span class="cs-label">Responsive website</span>${StatusBadge(p)}</p>
       <h1 id="cs-title">${esc(p.hero.title)}</h1>
       <p class="lead">${esc(p.hero.subtitle)}</p>
