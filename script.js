@@ -11,27 +11,89 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---------- Render content from config.js ----------
-  const ICONS = {
-    web: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/>',
-    app: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
-    chart: '<path d="M4 20V11M10 20V4M16 20v-6M2 20h20"/>',
-    auto: '<path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/>',
-    api: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
-    hex: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
-    code: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/>',
-    server: '<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/>',
-    db: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
-    tool: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/>',
-    android: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3M9 6h6"/>',
-    ai: '<path d="M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .7-.8 2-.8-2-2-.7 2-.8z"/>',
-    sheet: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>',
-    pin: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
-  };
-  // Map older service names (links, bookmarks) to the current form options.
-  const svcName = (v) => (S.serviceAliases && S.serviceAliases[v]) || v;
+  // Map older service names (links, bookmarks, case-study links) to the current form options.
+  const svcName = (v) => { let n = v, i = 0; while (S.serviceAliases && S.serviceAliases[n] && i++ < 3) n = S.serviceAliases[n]; return n; };
   // One status vocabulary for every project and product (see SITE.statuses in config.js).
   const badge = (st) => { const code = (S.statuses || {})[st]; return code ? `<span class="st-badge st-${code}"><i aria-hidden="true"></i>${esc(st)}</span>` : ""; };
-  const icon = (k) => `<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ""}</svg></span>`;
+  const arrow = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+  // ---------- Section 2: business challenges ----------
+  fill("challenges", S.challenges.map((c, i) => `
+    <li class="chal reveal"><span class="chal-n" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
+      <h3>${esc(c.t)}</h3><p class="chal-q">${esc(c.q)}</p><p class="chal-a"><b>What we build</b>${esc(c.a)}</p>
+      ${c.ex ? `<a class="chal-ex" href="${esc(c.ex.href)}">${esc(c.ex.label)}${arrow}</a>` : ""}</li>`).join(""));
+
+  // ---------- Section 3: signature projects ----------
+  // Each flagship has its own interface preview, built from that product's real modules (illustrative, not a screenshot).
+  const PREV = {
+    ops: `<div class="pv pv-ops" aria-hidden="true"><div class="pv-in">
+      <div class="o-top"><b class="o-logo"><i></i>OpsPulse</b><span class="o-tabs"><span class="on">Overview</span><span>Imports</span><span>SLA</span><span>Reports</span></span><em class="o-range">Jul – Sep</em></div>
+      <div class="o-kpis"><div><small>Records</small><b>12,480</b><s class="up">+4.2%</s></div><div><small>On time</small><b>94.1%</b><s class="up">+1.8 pts</s></div><div><small>SLA breaches</small><b>37</b><s class="dn">−9</s></div><div><small>Avg TAT</small><b>2.4 d</b><s>steady</s></div></div>
+      <div class="o-main"><div class="o-card o-chart"><p>Throughput vs target</p>
+        <svg viewBox="0 0 300 110" preserveAspectRatio="none"><path class="g" d="M0 27H300M0 55H300M0 83H300"/><path class="t" d="M0 60 L300 38"/><path class="a" d="M0 78 L30 70 L60 74 L90 56 L120 60 L150 44 L180 50 L210 34 L240 40 L270 26 L300 30 L300 110 L0 110Z"/><path class="l" d="M0 78 L30 70 L60 74 L90 56 L120 60 L150 44 L180 50 L210 34 L240 40 L270 26 L300 30"/></svg>
+        <span class="o-leg"><i class="l"></i>Actual<i class="t"></i>Target</span></div>
+        <div class="o-card o-dept"><p>SLA by department</p><ul><li><span>Support</span><u style="--w:96%"></u><em>96%</em></li><li><span>Dispatch</span><u style="--w:91%"></u><em>91%</em></li><li><span>Billing</span><u style="--w:88%"></u><em>88%</em></li><li class="lo"><span>Returns</span><u style="--w:74%"></u><em>74%</em></li></ul></div></div>
+      <div class="o-foot"><span><i></i>ops_sep.xlsx imported</span><span>3 rows rejected · 0 duplicates</span></div></div></div>`,
+    edu: `<div class="pv pv-edu" aria-hidden="true"><div class="pv-in">
+      <aside class="e-side"><b>C</b><i class="on"></i><i></i><i></i><i></i><i></i></aside>
+      <div class="e-main"><div class="e-top"><div><small>Tuesday · Batch overview</small><b>Good morning</b></div><span class="e-search">Search students</span></div>
+        <div class="e-stats"><div><b>18</b><small>New enquiries</small></div><div><b>12</b><small>Admissions</small></div><div><b>92%</b><small>Attendance</small></div></div>
+        <p class="e-h">Admissions pipeline</p>
+        <div class="e-pipe"><div><h6>Enquiry<i>6</i></h6><span class="e-st"><i style="--c:#f59e0b">AR</i>Arjun<em>Grade 10</em></span><span class="e-st"><i style="--c:#ec4899">MK</i>Meera<em>Grade 8</em></span><span class="e-st"><i style="--c:#6366f1">KS</i>Kavin<em>Grade 9</em></span></div>
+          <div><h6>Follow-up<i>3</i></h6><span class="e-st"><i style="--c:#0ea5e9">SV</i>Sanjay<em>Call today</em></span><span class="e-st"><i style="--c:#f97316">DP</i>Divya<em>Visit Fri</em></span></div>
+          <div class="ok"><h6>Admitted<i>4</i></h6><span class="e-st"><i style="--c:#14b8a6">NF</i>Nila<em>Fees paid</em></span><span class="e-st"><i style="--c:#8b5cf6">RT</i>Rahul<em>Part paid</em></span></div></div>
+        <div class="e-att"><span>Batch A · today</span><span class="e-dots"><i></i><i></i><i></i><i class="x"></i><i></i><i></i><i></i><i></i><i class="x"></i><i></i><i></i><i></i></span><em>₹4,500 fees due</em></div></div></div></div>`,
+    retail: `<div class="pv pv-retail" aria-hidden="true"><div class="pv-in">
+      <div class="r-top"><b class="r-logo">SSP</b><span class="r-search">Search SKU or product</span><span class="r-btn">+ New invoice</span></div>
+      <div class="r-tabs"><span class="on">All items</span><span>Spares</span><span>Lubricants</span><span>Accessories</span></div>
+      <div class="r-grid">
+        <div class="r-item"><i class="r-img s1" data-c="BP"></i><b>Brake pad set</b><small>SKU BP-204</small><span class="r-meta"><em>₹640</em><span>42 in stock</span></span><u style="--w:72%"></u></div>
+        <div class="r-item lo"><i class="r-img s2" data-c="CC"></i><b>Clutch cable</b><small>SKU CC-118</small><span class="r-meta"><em>₹280</em><span class="r-low">Low · 4</span></span><u style="--w:12%"></u></div>
+        <div class="r-item"><i class="r-img s3" data-c="EO"></i><b>Engine oil 1L</b><small>SKU EO-010</small><span class="r-meta"><em>₹455</em><span>86 in stock</span></span><u style="--w:88%"></u></div>
+        <div class="r-item"><i class="r-img s4" data-c="CK"></i><b>Chain kit</b><small>SKU CK-330</small><span class="r-meta"><em>₹1,890</em><span>17 in stock</span></span><u style="--w:46%"></u></div>
+        <div class="r-item"><i class="r-img s5" data-c="SP"></i><b>Spark plug</b><small>SKU SP-021</small><span class="r-meta"><em>₹190</em><span>64 in stock</span></span><u style="--w:80%"></u></div>
+        <div class="r-item"><i class="r-img s6" data-c="MR"></i><b>Mirror pair</b><small>SKU MR-402</small><span class="r-meta"><em>₹720</em><span>23 in stock</span></span><u style="--w:52%"></u></div></div>
+      <div class="r-foot"><div><small>Today's sales</small><b>₹18,420</b><s>▲ 12%</s></div><div class="r-inv"><span>INV-1042</span><span>₹2,180</span><em>Paid</em></div></div></div></div>`,
+  };
+  const liveBtn = (f) => `<a class="btn btn-sm flag-live" href="${esc(f.url)}" target="_blank" rel="noopener noreferrer" aria-label="Live Demo: ${esc(f.name)} (opens in a new tab)">Live Demo</a>`;
+  const media = (f) => `<div class="flag-media" role="img" aria-label="Illustrative interface preview of ${esc(f.name)}">${PREV[f.theme] || ""}<span class="pv-note">Illustrative preview</span></div>`;
+  fill("flagship", S.featured.map((f, i) => `
+    <article class="flag flag-${esc(f.theme)}${i === 0 ? " flag-lead" : ""} reveal" id="flag-${esc(f.key)}" aria-labelledby="flag-${esc(f.key)}-h">
+      ${media(f)}
+      <div class="flag-body"><p class="flag-meta"><span class="flag-cat">${esc(f.category)}</span>${badge(f.status)}</p>
+        <h3 id="flag-${esc(f.key)}-h">${esc(f.name)}</h3><p class="flag-purpose">${esc(f.purpose)}</p>
+        ${lis(f.highlights, "flag-hl")}
+        <div class="plinks">${liveBtn(f)}<button class="btn btn-ghost btn-sm" type="button" data-open="${esc(f.key)}" aria-label="Explore project: ${esc(f.name)}">Explore Project</button></div></div></article>`).join(""));
+  // Hero composition: the three products' own interfaces, layered (decorative).
+  fill("hero-stack", S.featured.map((f) => `<div class="hv-win hv-${esc(f.theme)}"><div class="hv-bar"><i></i><i></i><i></i><span>${esc(f.name)}</span></div>${PREV[f.theme] || ""}</div>`).join(""));
+
+  const dlg = $("#pd"), sec = (t, b) => `<section><h4>${t}</h4>${b}</section>`;
+  const openP = (k) => {
+    const f = S.featured.find((x) => x.key === k); if (!f || !dlg.showModal) return;
+    $("#pd-body").innerHTML = `<div class="pd-pv flag-${esc(f.theme)}">${media(f).replace("Illustrative preview", "Illustrative preview, not a screenshot")}</div><div class="pd-txt"><p class="kind">${esc(f.category)}</p><h3 id="pd-t">${esc(f.name)}</h3><p class="lead">${esc(f.tagline)}</p>
+      ${sec("Product overview", `<p>${esc(f.desc)}</p>`)}${sec("The business problem", `<p>${esc(f.problem)}</p>`)}${sec("The solution", `<p>${esc(f.solution)}</p>`)}
+      ${sec("Main features", lis(f.features, "ticks two"))}${sec("Technology", lis(f.tech, "tags"))}<div class="plinks">${liveBtn(f).replace("flag-live", "btn-primary")}<button class="btn btn-ghost btn-sm" type="button" data-close>Close</button></div></div>`;
+    dlg.showModal(); document.documentElement.classList.add("lock"); dlg.scrollTop = 0;
+  };
+  document.addEventListener("click", (e) => { const o = e.target.closest("[data-open]"); if (o) openP(o.dataset.open); if (e.target.closest("#pd [data-close]")) dlg.close(); });
+  $("#pdClose").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("close", () => document.documentElement.classList.remove("lock"));
+
+  // ---------- Section 4: services in three tiers ----------
+  fill("service-tiers", S.serviceTiers.map((t) => `
+    <details class="tier tier-${esc(t.id)} reveal" id="svc-${esc(t.id)}" open>
+      <summary class="tier-head"><p class="tier-kind">${esc(t.kind)}<span class="tier-n">${t.items.length} services</span></p><h3 id="svc-${esc(t.id)}-h">${esc(t.name)}</h3><p>${esc(t.note)}</p><span class="tier-tog" aria-hidden="true"></span></summary>
+      <ul class="tier-list">${t.items.map((it) => `<li><a href="#contact" data-service="${esc(it.t)}"><span class="tier-t">${esc(it.t)}</span><span class="tier-d">${esc(it.d)}</span><span class="tier-go" aria-hidden="true">${arrow}</span><span class="sr-only"> — discuss this service</span></a></li>`).join("")}</ul>
+    </details>`).join(""));
+
+  const tierMQ = matchMedia("(max-width: 760px)");
+  const setTiers = () => $$(".tier").forEach((d) => { d.open = !tierMQ.matches || d.classList.contains("tier-core"); });
+  setTiers(); tierMQ.addEventListener("change", setTiers);
+  // On wider screens every tier stays open: the header is not a toggle there.
+  $$(".tier > summary").forEach((sm) => sm.addEventListener("click", (e) => { if (!tierMQ.matches) e.preventDefault(); }));
+
+  // ---------- Section 7: STB Labs preview (4–6 projects; the rest on /labs/) ----------
   const PV = {
     dash: '<div class="mw"><div class="mw-top"><i></i><i></i><i></i></div><div class="mw-body"><div class="sk"><b></b><b></b><b></b></div><div class="bars"><b style="--h:40%"></b><b style="--h:70%"></b><b style="--h:52%"></b><b style="--h:88%"></b><b style="--h:62%"></b><b style="--h:80%"></b></div></div></div>',
     stream: '<div class="mw"><div class="mw-top"><i></i><i></i><i></i></div><div class="mw-body"><div class="player"><i></i></div><div class="seek"><b></b></div></div></div>',
@@ -39,77 +101,23 @@
     mobile: '<div class="phone"><b></b><b></b><b class="s"></b><b class="a"></b></div>',
     grid: '<div class="dots"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>',
   };
-
-  // Compact prototype tile — small, uniform, opens full details in a dialog instead of being
-  // laid out inline (keeps the "Prototypes and side projects" section light, not stacked/heavy).
-  // Content lengths vary a lot between projects (name, tag count), so every variable part is
-  // capped/clamped to a fixed height here and a constant footer row is pinned to the bottom —
-  // that's what makes same-size tiles also look uniform on the inside.
-  const protoTile = (p) => {
-    const isClient = p.client === true;
-    const shownTags = p.tags.slice(0, 2);
-    const extra = p.tags.length - shownTags.length;
-    return `
-    <li class="card spot proto-card${isClient ? " client-highlight" : ""}" data-open-proto="${esc(p.key)}">
-      <button type="button" class="proto-link" aria-label="View details: ${esc(p.name)}">
+  const labTile = (p) => `
+    <li class="lab-card" data-open-proto="${esc(p.key)}">
+      <button type="button" class="lab-link" aria-label="View details: ${esc(p.name)}">
         <span class="proto-pv" aria-hidden="true">${PV[p.preview] || ""}</span>
-        <span class="proto-body">
-          ${isClient ? '<span class="client-badge">Client</span>' : ""}
-          <span class="kind-row"><span class="kind">${esc(p.kind)}</span>${badge(p.status)}</span>
-          <b class="proto-name">${esc(p.name)}</b>
-          <span class="proto-tags">${shownTags.map((t) => `<span>${esc(t)}</span>`).join("")}${extra > 0 ? `<span class="more">+${extra}</span>` : ""}</span>
-          <span class="proto-cue" aria-hidden="true">Details<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
-        </span>
+        <span class="lab-body"><span class="lab-row"><span class="lab-cat">${esc(p.cat)}</span>${badge(p.status)}</span>
+          <b class="lab-name">${esc(p.name)}</b><span class="lab-desc">${esc(p.desc)}</span>
+          <span class="lab-cue" aria-hidden="true">Details${arrow}</span></span>
       </button>
     </li>`;
-  };
-
-  // Services: each card is ONE link (single action) that opens the form with the service preselected.
-  fill("services", S.services.map((s) => `
-    <li class="reveal"><a class="svc-card" href="#contact" data-service="${esc(s.title)}">
-      ${icon(s.icon)}<span class="svc-txt"><h3>${esc(s.title)}</h3><span class="svc-blurb">${esc(s.blurb)}</span>${s.examples ? `<span class="svc-ex">${esc(s.examples)}</span>` : ""}</span>
-      <span class="svc-go">Discuss this<span class="sr-only"> service</span> <span aria-hidden="true">→</span></span></a></li>`).join(""));
-
-  // Additional services as compact pills (informational, not links)
-  fill("additional", S.additional.map((t) => `<li class="addl-pill">${esc(t)}</li>`).join(""));
-
-  // ---------- Featured products + detail dialog ----------
-  const FV = {
-    cf: '<div class="mk"><aside><i></i><i></i><i></i><i></i></aside><div class="mk-m"><div class="k3"><b><s></s>Students</b><b><s></s>Enquiries</b><b><s></s>Fees</b></div><div class="ln"><span>Follow-up</span><em>Today</em></div><div class="ln"><span>Admission</span><em class="g">Admitted</em></div><div class="att"><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div></div>',
-    sp: '<div class="mk"><div class="mk-m wide"><div class="sbar"></div><div class="tr"><span>Product A</span><u style="--w:80%"></u></div><div class="tr"><span>Product B</span><u style="--w:55%"></u></div><div class="tr"><span>Product C</span><u style="--w:18%" class="lo"></u><em class="am">Low stock</em></div><div class="tr"><span>Product D</span><u style="--w:66%"></u></div></div><div class="inv"><b>Invoice</b><i></i><i></i><i class="s"></i><em>Paid</em></div></div>',
-    op: '<div class="mk"><div class="mk-m wide"><div class="k3"><b><s></s>Records</b><b><s></s>On time</b><b><s></s>Breached</b></div><svg viewBox="0 0 240 80" preserveAspectRatio="none"><path d="M0 62 L40 48 L80 54 L120 30 L160 38 L200 14 L240 22" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><div class="bars2"><b style="--h:50%"></b><b style="--h:78%"></b><b style="--h:40%"></b><b style="--h:66%"></b><b style="--h:88%"></b></div></div><div class="don"><i></i><span>SLA</span></div></div>',
-  };
-  const pv = (f, note) => `<div class="fp-pv" style="--acc:${f.accent}" role="img" aria-label="Illustrative interface preview of ${esc(f.name)}">${FV[f.key]}<span class="fp-note">${note}</span></div>`;
-  const liveBtn = (f) => `<a class="btn btn-primary btn-sm" href="${esc(f.url)}" target="_blank" rel="noopener noreferrer" aria-label="Live Demo: ${esc(f.name)} (opens in a new tab)">Live Demo</a>`;
-  fill("featured", S.featured.map((f) => `
-    <article class="fp reveal" style="--acc:${f.accent}">${pv(f, "Illustrative preview")}
-      <div class="fp-body"><p class="kind-row"><span class="kind">${esc(f.label || "STB product")}</span>${badge(f.status)}</p><p class="fp-cat">${esc(f.category)}</p><h3>${esc(f.name)}</h3><p class="fp-tag">${esc(f.tagline)}</p><p>${esc(f.desc)}</p>
-        ${lis(f.highlights, "ticks")}${lis(f.tech, "tags")}
-        <div class="plinks">${liveBtn(f)}<button class="btn btn-ghost btn-sm" type="button" data-open="${f.key}" aria-label="Explore project: ${esc(f.name)}">Explore Project</button></div></div></article>`).join(""));
-
-  const dlg = $("#pd"), sec = (t, b) => `<section><h4>${t}</h4>${b}</section>`;
-  const openP = (k) => {
-    const f = S.featured.find((x) => x.key === k); if (!f || !dlg.showModal) return;
-    $("#pd-body").innerHTML = `${pv(f, "Illustrative preview, not a screenshot")}<div class="pd-txt" style="--acc:${f.accent}"><p class="kind">${esc(f.category)}</p><h3 id="pd-t">${esc(f.name)}</h3><p class="lead">${esc(f.tagline)}</p>
-      ${sec("Product overview", `<p>${esc(f.desc)}</p>`)}${sec("The business problem", `<p>${esc(f.problem)}</p>`)}${sec("The solution", `<p>${esc(f.solution)}</p>`)}
-      ${sec("Main features", lis(f.features, "ticks two"))}${sec("Technology", lis(f.tech, "tags"))}<div class="plinks">${liveBtn(f)}<button class="btn btn-ghost btn-sm" type="button" data-close>Close</button></div></div>`;
-    dlg.showModal(); document.documentElement.classList.add("lock"); dlg.scrollTop = 0;
-  };
-  document.addEventListener("click", (e) => { const o = e.target.closest("[data-open]"); if (o) openP(o.dataset.open); if (e.target.closest("[data-close]")) dlg.close(); });
-  $("#pdClose").addEventListener("click", () => dlg.close());
-  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener("close", () => document.documentElement.classList.remove("lock"));
-
-  // Prototypes and side projects — one compact grid; each tile opens full details in a dialog
-  // rather than laying everything out inline (keeps this section light, not a stack of big cards).
-  fill("projects-grid", S.projects.map(protoTile).join(""));
+  const labsHome = S.projects.filter((p) => p.home).slice(0, 6);
+  fill("labs-preview", labsHome.map(labTile).join(""));
+  fill("labs-all", `View all ${S.projects.length} projects`);
   const pdlg = $("#ppd");
   const openProto = (k) => {
     const p = S.projects.find((x) => x.key === k); if (!p || !pdlg.showModal) return;
-    const isClient = p.client === true;
-    $("#ppd-body").innerHTML = `<div class="pd-txt"><p class="kind">${esc(p.kind)}</p>
+    $("#ppd-body").innerHTML = `<div class="pd-txt"><p class="kind">STB Labs · ${esc(p.cat)}</p>
       <h3 id="ppd-t">${esc(p.name)}</h3>${badge(p.status)}
-      ${isClient ? '<p class="client-badge" style="margin-top:.5rem">Live Client Project</p>' : ""}
       ${sec("Overview", `<p>${esc(p.desc)}</p>`)}
       ${p.stats ? sec("By the numbers", `<dl class="stats">${p.stats.map((s) => `<div><dd>${esc(s[0])}</dd><dt>${esc(s[1])}</dt></div>`).join("")}</dl>`) : ""}
       ${sec("Technology", lis(p.tags, "tags"))}
@@ -121,75 +129,58 @@
   pdlg.addEventListener("click", (e) => { if (e.target === pdlg) pdlg.close(); });
   pdlg.addEventListener("close", () => document.documentElement.classList.remove("lock"));
 
-  // ---------- Tech marquee — all skills flattened ----------
-  const allTech = S.skills.flatMap((g) => g.items);
-  const marqueeHTML = allTech.map((t) => `<span class="marquee-item">${esc(t)}</span>`).join("");
-  fill("marquee", marqueeHTML + marqueeHTML); // duplicate for seamless loop
+  // ---------- Section 8: process ----------
+  fill("process", S.process.map((s, i) => `<li class="proc-step reveal"><span class="proc-n" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join(""));
 
-  // Process steps — inline compact version in About
-  fill("process-inline", S.process.map((s) => `<li class="reveal"><span class="step-num"></span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join(""));
-
-  // Pricing: what each starting price includes, then one shared list of what is charged separately.
-  // (.pdesc, not .pd: .pd is the project-details dialog and its styles were leaking into these cards.)
+  // ---------- Section 9: pricing ----------
+  // (.pdesc, not .pd: .pd is the project-details dialog and its styles would leak into these cards.)
   const P = S.pricing;
   const quoteCls = (price) => (/\d/.test(price) ? "" : " q");
+  const startRow = (r) => `<li><span class="prow-t"><b>${esc(r.name)}</b><small>${esc(r.detail)}</small></span><strong class="${quoteCls(r.price).trim()}">${esc(r.price)}</strong><a class="link" href="#contact" data-service="${esc(r.service)}">${/\d/.test(r.price) ? "Get started" : "Request a proposal"}<span class="sr-only">: ${esc(r.name)}</span></a></li>`;
+  fill("pricing-quick", P.quick ? `
+    <div class="pstart-h"><p class="pex-h">${esc(P.quick.title)}</p><p class="psub">${esc(P.quick.sub)}</p></div>
+    <ul class="pstart-list pq-list">${P.quick.items.map(startRow).join("")}</ul>${P.quick.note ? `<p class="pq-note">${esc(P.quick.note)}</p>` : ""}` : "");
   fill("pricing", P.categories.map((c) => `
-    <article class="card pcard pcat spot reveal${c.prices ? " pcat-priced" : ""}"><p class="ptag">${esc(c.tag)}</p><h3 class="pname">${esc(c.name)}</h3>
+    <article class="card pcard pcat reveal${c.prices ? " pcat-priced" : ""}"><p class="ptag">${esc(c.tag)}</p><h3 class="pname">${esc(c.name)}</h3>
       <p class="pprice${quoteCls(c.price)}">${esc(c.price)}</p>${c.sub ? `<p class="psub">${esc(c.sub)}</p>` : ""}
       ${c.prices ? `<ul class="prows">${c.prices.map((r) => `<li><span class="prow-t"><b>${esc(r.name)}</b><small>${esc(r.detail)}</small></span><strong>${esc(r.price)}</strong></li>`).join("")}</ul>` : ""}
       <div class="pdesc"><p class="pinc-h">${c.prices ? "Covers" : "Includes"}</p>${lis(c.includes, "ticks pinc")}</div>
       <a class="link" href="#contact" data-service="${esc(c.service)}">${esc(c.cta)}</a></article>`).join(""));
   fill("pricing-note", esc(P.intro));
   fill("pricing-tagline", P.tagline ? esc(P.tagline) : "");
-  const startRow = (r) => `<li><span class="prow-t"><b>${esc(r.name)}</b><small>${esc(r.detail)}</small></span><strong class="${quoteCls(r.price).trim()}">${esc(r.price)}</strong><a class="link" href="#contact" data-service="${esc(r.service)}">${/\d/.test(r.price) ? "Get started" : "Request a quote"}<span class="sr-only">: ${esc(r.name)}</span></a></li>`;
   fill("pricing-starters", P.starters ? `
     <div class="pstart-h"><p class="pex-h">${esc(P.starters.title)}</p></div>
     ${P.starters.groups.map((g) => `<p class="pstart-g">${esc(g.label)}</p><ul class="pstart-list">${g.items.map(startRow).join("")}</ul>`).join("")}` : "");
   fill("pricing-excludes", `${P.note ? `<p class="ptrans">${esc(P.note)}</p>` : ""}${P.excludes ? `<div class="pex-row"><p class="pex-h">May be charged separately</p>${lis(P.excludes, "pex-list")}</div>` : ""}`);
   fill("faq", S.faq.map((f) => `<details class="faq reveal"><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join(""));
-  // Footer "Explore": STB Apps is linked only once its site is live (SITE.stbApps.live).
+
+  // ---------- Section 6: STB Apps (separate site) ----------
   const A = S.stbApps;
-  // "Meet STB Apps": app cards always; the link and the floating shortcut only once the site is live.
   if (A && A.apps) {
     fill("stb-apps", `
-      <div class="sa-head"><div><p class="eyebrow">STB Apps</p><h2 id="stb-apps-h" class="h-sm">${esc(A.tagline)}</h2><p class="sub">${esc(A.intro)}</p></div>
+      <div class="sa-head"><div><p class="eyebrow"><span class="ix">06</span>STB Apps</p><h2 id="stb-apps-h" class="h-sm">${esc(A.tagline)}</h2><p class="sub">${esc(A.intro)}</p></div>
         ${A.live ? `<a class="btn btn-ghost sa-cta" href="${esc(A.url)}" target="_blank" rel="noopener">Explore STB Apps<span class="sr-only"> (opens in a new tab)</span> <span aria-hidden="true">→</span></a>`
                  : `<p class="sa-soon"><span class="soon-tag">Coming soon</span>Downloads will be listed once each app has a signed release.</p>`}</div>
       <ul class="sa-grid">${A.apps.map((a) => `
-        <li class="card sa-card spot"><span class="sa-mono" aria-hidden="true">${esc(a.name.charAt(0))}</span>
+        <li class="card sa-card"><span class="sa-mono" aria-hidden="true">${esc(a.name.charAt(0))}</span>
           <div><p class="kind-row"><span class="kind">Android app</span>${badge(a.status)}</p><h3>${A.live && a.slug ? `<a class="sa-link" href="${esc(A.url)}apps/${esc(a.slug)}/" target="_blank" rel="noopener">${esc(a.name)}<span class="sr-only"> on STB Apps (opens in a new tab)</span></a>` : esc(a.name)}</h3><p class="sa-tag">${esc(a.tagline)}</p><p>${esc(a.desc)}</p>
           ${lis(a.tags, "tags")}</div></li>`).join("")}</ul>`);
     const fab = $("#appsFloat");
     if (fab && A.live) { fab.href = A.url; fab.hidden = false; }
+    $$("[data-stb-apps]").forEach((a) => { if (A.live) a.href = A.url; else a.closest("li") && (a.closest("li").hidden = true); });
   }
-  // "Explore Our Industry Solutions": one showroom CTA plus a dense tile grid, each tile a direct
-  // link to its demo — intentionally lighter than a full card (16 of them would be heavy inline).
+  // ---------- Industry demos (under Solutions): one showroom link plus a compact list of direct demo links ----------
   const D = S.stbDemo;
   if (D && D.demos) {
     fill("stb-demo", `
-      <div class="sa-head"><div><p class="eyebrow">STB Industry Demo Platform</p><h2 id="stb-demo-h" class="h-sm">${esc(D.tagline)}</h2><p class="sub">${esc(D.intro)}</p></div>
-        ${D.live ? `<a class="btn btn-ghost sa-cta" href="${esc(D.url)}" target="_blank" rel="noopener">Explore All Demos<span class="sr-only"> (opens in a new tab)</span> <span aria-hidden="true">→</span></a>`
-                 : `<p class="sa-soon"><span class="soon-tag">Coming soon</span>Live demos will be listed once the platform is deployed.</p>`}</div>
-      <ul class="sd-grid">${D.demos.map((d) => `
-        <li class="sd-card" style="--acc:${esc(d.accent)}">
-          ${D.live ? `<a class="sd-link" href="${esc(D.url).replace(/\/$/, "")}${esc(d.route)}" target="_blank" rel="noopener">` : `<span class="sd-link">`}
-          <span class="sd-mono" aria-hidden="true">${esc(d.name.charAt(0))}</span>
-          <span class="sd-txt"><b>${esc(d.name)}</b><small>${esc(d.industry)}</small></span>
-          ${D.live ? `<span class="sr-only"> demo (opens in a new tab)</span></a>` : `</span>`}
-        </li>`).join("")}</ul>`);
+      <div class="dm-head"><div><p class="dm-k">STB Industry Demo Platform · ${D.demos.length} live demos</p><h3 id="stb-demo-h">${esc(D.tagline)}</h3><p>${esc(D.intro)}</p></div>
+        ${D.live ? `<a class="btn btn-ghost btn-sm" href="${esc(D.url)}" target="_blank" rel="noopener">Open the demo platform<span class="sr-only"> (opens in a new tab)</span> <span aria-hidden="true">→</span></a>` : `<p class="sa-soon"><span class="soon-tag">Coming soon</span></p>`}</div>
+      <ul class="dm-list">${D.demos.map((d) => `<li style="--acc:${esc(d.accent)}">${D.live ? `<a href="${esc(D.url).replace(/\/$/, "")}${esc(d.route)}" target="_blank" rel="noopener"><i aria-hidden="true"></i>${esc(d.industry)}<span class="sr-only">: ${esc(d.name)} demo (opens in a new tab)</span></a>` : `<span><i aria-hidden="true"></i>${esc(d.industry)}</span>`}</li>`).join("")}</ul>`);
+    $$("[data-stb-demo]").forEach((a) => { if (D.live) a.href = D.url; else a.closest("li") && (a.closest("li").hidden = true); });
   }
-  fill("footer-explore", [
-    `<li><a href="#stb-products">STB Products</a></li>`,
-    `<li><a href="/projects/ameer-ali/">Client Case Study</a></li>`,
-    D ? (D.live ? `<li><a href="${esc(D.url)}" target="_blank" rel="noopener">${esc(D.name)}<span class="sr-only"> (opens in a new tab)</span></a></li>`
-               : `<li class="f-soon"><span>${esc(D.name)}</span><span class="soon-tag">Coming soon</span></li>`) : "",
-    `<li><a href="#prototypes">Prototypes</a></li>`,
-    A ? (A.live ? `<li><a href="${esc(A.url)}" target="_blank" rel="noopener">${esc(A.name)}<span class="sr-only"> (opens in a new tab)</span></a></li>`
-               : `<li class="f-soon"><span>${esc(A.name)}</span><span class="soon-tag">Coming soon</span></li>`) : "",
-  ].join(""));
-  // Enquiry form "Service required" options come from the same list as the service cards.
+  // Enquiry form "Service required" options: the same names as the service lists, grouped by tier.
   const svcSel = $("#service");
-  if (svcSel) svcSel.innerHTML = `<option value="">Not sure yet</option>${S.services.map((s) => `<option>${esc(s.title)}</option>`).join("")}<option>Additional services</option><option>Other</option>`;
+  if (svcSel) svcSel.innerHTML = `<option value="">Not sure yet</option>${S.serviceTiers.map((t) => `<optgroup label="${esc(t.name)}">${t.items.map((it) => `<option>${esc(it.t)}</option>`).join("")}</optgroup>`).join("")}<option>Other</option>`;
 
   // ---------- Collapsible "See more" sections ----------
   const collapse = (containerSel, limit, label) => {
@@ -201,7 +192,7 @@
     toggle.className = "btn btn-ghost btn-sm see-more-btn";
     toggle.textContent = label || `See more (${kids.length - limit})`;
     toggle.setAttribute("aria-expanded", "false");
-    const lessLabel = "Show less";
+    const lessLabel = "Show fewer questions";
     wrap.after(toggle);
     toggle.addEventListener("click", () => {
       const show = toggle.getAttribute("aria-expanded") === "false";
@@ -211,9 +202,8 @@
       if (!show) wrap.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   };
-  collapse("[data-render='faq']", 4, "More questions");
-  // On phones show the first plans and a "See all" toggle; on wider screens all plans fit the grid.
-  if (matchMedia("(max-width: 700px)").matches) collapse("[data-render='pricing']", 3, "See all pricing");
+  collapse("[data-render='faq']", 8, `More questions (${S.faq.length - 8})`);
+
 
   // ---------- Contact details (single source: config.js) ----------
   const C = S.contact;
@@ -259,6 +249,16 @@
     else if (returnFocus) btn.focus();
   };
   btn.addEventListener("click", () => setMenu(btn.getAttribute("aria-expanded") !== "true", true));
+  const subs = $$(".has-sub", nav);
+  const closeSubs = (except) => subs.forEach((li) => { if (li !== except) { li.classList.remove("sub-open"); const b = $(".sub-btn", li); if (b) b.setAttribute("aria-expanded", "false"); } });
+  subs.forEach((li) => {
+    const b = $(".sub-btn", li);
+    b.addEventListener("click", () => { const open = !li.classList.contains("sub-open"); closeSubs(li); li.classList.toggle("sub-open", open); b.setAttribute("aria-expanded", open); if (open) { const f = $(".nav-sub a", li); if (f && !drawerMQ.matches) f.focus(); } });
+    li.addEventListener("keydown", (e) => { if (e.key === "Escape" && li.classList.contains("sub-open")) { e.stopPropagation(); closeSubs(); b.focus(); } });
+    li.addEventListener("focusout", () => setTimeout(() => { if (!li.contains(document.activeElement)) { li.classList.remove("sub-open"); b.setAttribute("aria-expanded", "false"); } }, 0));
+  });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".has-sub")) closeSubs(); });
+  $$(".nav-sub a", nav).forEach((a) => a.addEventListener("click", () => closeSubs()));
   $$("a", nav).forEach((a) => a.addEventListener("click", () => { if (nav.classList.contains("open")) setMenu(false); }));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("open")) setMenu(false, true); });
   drawerMQ.addEventListener("change", (e) => { if (!e.matches && nav.classList.contains("open")) setMenu(false); });
