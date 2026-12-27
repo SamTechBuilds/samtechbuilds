@@ -1,0 +1,64 @@
+/* STB Labs page */
+.labs-page .site-header .bar{background:rgba(8,11,20,.85)}
+.lab-topnav{display:flex;align-items:center;gap:1.2rem}
+.lab-topnav>a:not(.btn){color:var(--muted);text-decoration:none;font:500 .92rem var(--font-body);min-height:44px;display:inline-flex;align-items:center}
+.lab-topnav>a:not(.btn):hover{color:var(--text)}
+.labs-hero{padding-top:clamp(7.5rem,13vw,9rem);padding-bottom:clamp(1.5rem,3vw,2.5rem)}
+.labs-hero h1{font-size:clamp(2.2rem,5vw,3.6rem);max-width:18ch;margin-bottom:1rem}
+.labs-hero .lead{max-width:62ch;margin:0}
+.crumbs ol{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1.4rem;font-size:.85rem}
+.crumbs li+li::before{content:"/";margin-right:.4rem;color:#4b5873}
+.crumbs a{color:var(--muted);text-decoration:none}.crumbs a:hover{color:var(--text)}
+.crumbs [aria-current]{color:var(--text)}
+.labs-legend{display:flex;flex-wrap:wrap;gap:.7rem 1.6rem;margin:1.8rem 0 0;padding-top:1.2rem;border-top:1px solid var(--line)}
+.labs-legend div{display:flex;align-items:center;gap:.55rem}
+.labs-legend dd{margin:0;font-size:.84rem;color:var(--muted)}
+.labs-list{padding-top:clamp(1.5rem,3vw,2.5rem)}
+.lf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.lf-cats{display:flex;flex-wrap:wrap;gap:.45rem}
+.lf-chip{display:inline-flex;align-items:center;gap:.5rem;min-height:40px;padding:.35rem .9rem;border:1px solid var(--line);border-radius:999px;background:rgba(19,28,46,.55);color:var(--muted);font:500 .88rem var(--font-body);cursor:pointer;transition:border-color var(--t),color var(--t),background var(--t)}
+.lf-chip:hover{color:var(--text);border-color:#3a4766}
+.lf-chip[aria-pressed="true"]{color:#fff;background:rgba(139,92,246,.22);border-color:var(--violet)}
+.lf-n{font-size:.76rem;opacity:.75}
+.lf-status{display:flex;align-items:center;gap:.6rem;font-size:.85rem;color:var(--muted)}
+.lf-status select{min-height:40px;padding:.4rem 2rem .4rem .8rem;border:1px solid var(--line);border-radius:10px;background:#0e1422;color:var(--text);font:inherit}
+.lf-count{margin:1rem 0 1.4rem;font-size:.88rem}
+.lx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.lx-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;background:rgba(19,28,46,.6);overflow:hidden}
+.lx-pv{height:130px;border-bottom:1px solid var(--line)}
+.lx-body{display:flex;flex-direction:column;gap:.5rem;flex:1;padding:18px 20px 20px}
+.lx-body .lab-row{margin:0}
+.lx-body h3{margin:0;font-size:1.12rem}
+.lx-desc{margin:0;font-size:.9rem;line-height:1.55}
+.lx-stats{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:.2rem 0 0}
+.lx-stats div{display:flex;flex-direction:column-reverse}
+.lx-stats dd{margin:0;font:600 1rem var(--font-head);color:var(--text)}
+.lx-stats dt{font-size:.74rem;color:var(--muted)}
+.lx-body .tags{margin-top:.2rem}
+.lx-links{margin-top:auto;padding-top:.6rem}
+.lx-nolink{font-size:.82rem;color:#7c879d}
+.lf-empty{padding:2rem 0;text-align:center}
+.link-btn{background:none;border:0;padding:0;color:var(--violet-hi);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline}
+.labs-cta-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.2rem 2rem}
+.labs-cta h2{font-size:clamp(1.4rem,2.6vw,1.9rem);margin:0 0 .4rem}
+.labs-cta p{margin:0}
+.labs-cta .actions{margin:0}
+.lab-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
+.lab-foot ul{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem}
+.lab-foot ul a{color:var(--muted);text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+@media (max-width:1000px){.lx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .lab-topnav>a:not(.btn){display:none}
+  .lx-grid{grid-template-columns:1fr;gap:14px}
+  .lx-pv{height:96px}
+  .lf{flex-direction:column;flex-wrap:nowrap;align-items:stretch}
+  .lf-cats{min-width:0}
+  .lf-cats{flex-wrap:nowrap;overflow-x:auto;padding:0 0 .3rem;scrollbar-width:thin}
+  .lf-chip{flex:none}
+  .lf-status select{flex:1}
+  .labs-legend{gap:.6rem 1rem}
+  .labs-legend dd{font-size:.78rem}
+}
+.labs-page .brand span{white-space:nowrap}
+@media (max-width:640px){.lab-topnav .btn{white-space:nowrap;font-size:.82rem;padding:.55rem .9rem}}
+@media (max-width:359px){.labs-page .brand span{display:none}}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>STB Labs — Experiments, Concepts &amp; Innovation | Sam Tech Builds</title>
+  <meta name="description" content="STB Labs is where Sam Tech Builds tries new ideas: experimental applications, internal tools, proof-of-concept builds and early-stage concepts, each with an honest status." />
+  <link rel="canonical" href="https://www.samtechbuilds.com/labs/" />
+  <meta name="theme-color" content="#080b14" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Sam Tech Builds" />
+  <meta property="og:title" content="STB Labs — Experiments, Concepts & Innovation" />
+  <meta property="og:description" content="Experimental applications, internal tools and proof-of-concept builds from Sam Tech Builds." />
+  <meta property="og:url" content="https://www.samtechbuilds.com/labs/" />
+  <meta property="og:image" content="https://www.samtechbuilds.com/og-banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/sora-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/projects/showcase.css" />
+  <link rel="stylesheet" href="/ux.css" />
+  <link rel="stylesheet" href="/redesign.css" />
+  <link rel="stylesheet" href="/labs/labs.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.samtechbuilds.com/"},{"@type":"ListItem","position":2,"name":"STB Labs","item":"https://www.samtechbuilds.com/labs/"}]}</script>
+</head>
+<body class="labs-page">
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg" aria-hidden="true"><i class="bg-grid"></i><i class="bg-glow g1"></i></div>
+
+<header class="site-header scrolled" id="siteHeader">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="Sam Tech Builds — home"><img class="logo" src="/assets/logo-96.png" width="44" height="44" alt="Sam Tech Builds logo" /><span>Sam <b>Tech Builds</b></span></a>
+    <nav class="lab-topnav" aria-label="Primary"><a href="/#projects">Portfolio</a><a href="/#services">Services</a><a class="btn btn-primary btn-sm" href="/#contact">Discuss Your Project</a></nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section labs-hero" aria-labelledby="labs-h"><div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#labs">Portfolio</a></li><li aria-current="page">STB Labs</li></ol></nav>
+    <p class="eyebrow">STB Labs</p>
+    <h1 id="labs-h">Experiments, Concepts &amp; Innovation.</h1>
+    <p class="lead">Experimental applications, internal tools, UI explorations and proof-of-concept builds. These are not client products: each one has an honest status, and a concept is always labelled as a concept.</p>
+    <dl class="labs-legend" aria-label="What the statuses mean">
+      <div><dt><span class="st-badge st-live"><i aria-hidden="true"></i>Live Demo</span></dt><dd>Working build you can open</dd></div>
+      <div><dt><span class="st-badge st-done"><i aria-hidden="true"></i>Completed</span></dt><dd>Finished, no live demo</dd></div>
+      <div><dt><span class="st-badge st-dev"><i aria-hidden="true"></i>In Development</span></dt><dd>Being built now</dd></div>
+      <div><dt><span class="st-badge st-proto"><i aria-hidden="true"></i>Concept</span></dt><dd>Early idea or prototype</dd></div>
+      <div><dt><span class="st-badge st-off"><i aria-hidden="true"></i>Archived</span></dt><dd>No longer maintained</dd></div>
+    </dl>
+  </div></section>
+
+  <section class="section labs-list" aria-labelledby="labs-list-h"><div class="container">
+    <h2 id="labs-list-h" class="sr-only">All STB Labs projects</h2>
+    <div class="lf" role="group" aria-label="Filter projects">
+      <div class="lf-cats" id="lfCats" role="group" aria-label="Category"></div>
+      <label class="lf-status"><span>Status</span><select id="lfStatus"><option value="">All statuses</option></select></label>
+    </div>
+    <p class="lf-count" id="lfCount" role="status" aria-live="polite"></p>
+    <ul class="lx-grid" id="lxGrid"></ul>
+    <p class="lf-empty" id="lfEmpty" hidden>No projects match these filters. <button type="button" class="link-btn" id="lfReset">Show all projects</button></p>
+    <noscript><p class="lf-empty">Turn on JavaScript to see the project list. You can still <a href="/#contact">get in touch</a>.</p></noscript>
+  </div></section>
+
+  <section class="section band labs-cta" aria-labelledby="labs-cta-h"><div class="container labs-cta-in">
+    <div><h2 id="labs-cta-h">Looking for something built for your business?</h2><p>Labs is where ideas are tested. For production work, see our signature projects and client case studies.</p></div>
+    <div class="actions"><a class="btn btn-primary btn-arrow" href="/#contact">Discuss Your Project</a><a class="btn btn-ghost" href="/#projects">Signature Projects</a></div>
+  </div></section>
+</main>
+
+<footer class="footer footer2">
+  <div class="container lab-foot"><a class="brand" href="/" aria-label="Sam Tech Builds — home"><img class="logo" src="/assets/logo-96.png" width="44" height="44" alt="Sam Tech Builds logo" loading="lazy" /><span>Sam <b>Tech Builds</b></span></a>
+    <ul><li><a href="/#services">Services</a></li><li><a href="/#projects">Signature Projects</a></li><li><a href="/#client-work">Client Work</a></li><li><a href="/#about">About</a></li><li><a href="/#contact">Contact</a></li></ul></div>
+  <p class="container copy">© <span id="year"></span> Sam Tech Builds · Chennai, India · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms &amp; Conditions</a></p>
+</footer>
+<script src="/config.js" defer></script>
+<script src="/labs/labs.js" defer></script>
+</body>
+</html>
