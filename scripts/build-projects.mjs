@@ -40,7 +40,7 @@ const footer = `
 <footer class="cs-foot">
   <div class="container">
     <a class="brand" href="/" aria-label="Sam Tech Builds — home"><img class="logo" src="/assets/logo-96.png" width="36" height="36" alt="" loading="lazy" /><span>Sam <b>Tech Builds</b></span></a>
-    <ul><li><a href="/#projects">Projects</a></li><li><a href="/#services">Services</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#contact">Contact</a></li><li><a href="mailto:samtechbuilds@gmail.com">samtechbuilds@gmail.com</a></li></ul>
+    <ul><li><a href="/#projects">Portfolio</a></li><li><a href="/#services">Services</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#contact">Contact</a></li><li><a href="mailto:samtechbuilds@gmail.com">samtechbuilds@gmail.com</a></li></ul>
     <p>© <span id="year">${new Date().getFullYear()}</span> Sam Tech Builds · Chennai, India · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
   </div>
 </footer>`;
@@ -54,7 +54,7 @@ function page(p) {
       genre: p.category, keywords: p.tech.map((t) => t[0]).join(", ") },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL + "/" },
-      { "@type": "ListItem", position: 2, name: "Projects", item: SITE_URL + "/#projects" },
+      { "@type": "ListItem", position: 2, name: "Client Work", item: SITE_URL + "/#client-work" },
       { "@type": "ListItem", position: 3, name: p.shortName, item: url } ] },
   ];
   return `<!DOCTYPE html>
