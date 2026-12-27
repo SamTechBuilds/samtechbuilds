@@ -66,5 +66,15 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/services/:slug/",
+      "destination": "/services/:slug.html"
+    },
+    {
+      "source": "/services/:slug",
+      "destination": "/services/:slug.html"
+    }
   ]
 }

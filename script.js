@@ -63,6 +63,7 @@
       <div class="flag-body"><p class="flag-meta"><span class="flag-cat">${esc(f.category)}</span>${badge(f.status)}</p>
         <h3 id="flag-${esc(f.key)}-h">${esc(f.name)}</h3><p class="flag-purpose">${esc(f.purpose)}</p>
         ${lis(f.highlights, "flag-hl")}
+        ${f.page ? `<a class="flag-more" href="${esc(f.page)}">${esc(f.pageLabel || "Learn more")}${arrow}</a>` : ""}
         <div class="plinks">${liveBtn(f)}<button class="btn btn-ghost btn-sm" type="button" data-open="${esc(f.key)}" aria-label="Explore project: ${esc(f.name)}">Explore Project</button></div></div></article>`).join(""));
   // Hero composition: the three products' own interfaces, layered (decorative).
   fill("hero-stack", S.featured.map((f) => `<div class="hv-win hv-${esc(f.theme)}"><div class="hv-bar"><i></i><i></i><i></i><span>${esc(f.name)}</span></div>${PREV[f.theme] || ""}</div>`).join(""));
