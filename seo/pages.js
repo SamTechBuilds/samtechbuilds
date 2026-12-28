@@ -18,7 +18,7 @@
   const OP = { label: "OpsPulse MIS", href: "https://opspulsemis.netlify.app/", kind: "Live demo" };
   const CF = { label: "CentreFlow", href: "https://centreflow.netlify.app/", kind: "Live demo" };
   const SSP = { label: "SalesStockPilot", href: "https://salesstockpilot.netlify.app/", kind: "Live demo" };
-  const DEMO = { label: "STB Industry Demo Platform", href: "https://stb-demo-five.vercel.app/", kind: "16 live demos" };
+  const DEMO = { label: "STB Industry Demo Platform", href: "https://demo.samtechbuilds.com/", kind: "16 live demos" };
   const APPS = { label: "STB Apps", href: "https://apps.samtechbuilds.com/", kind: "Android apps" };
 
   const pages = [
