@@ -140,7 +140,7 @@
   const startRow = (r) => `<li><span class="prow-t"><b>${esc(r.name)}</b><small>${esc(r.detail)}</small></span><strong class="${quoteCls(r.price).trim()}">${esc(r.price)}</strong><a class="link" href="#contact" data-service="${esc(r.service)}">${/\d/.test(r.price) ? "Get started" : "Request a proposal"}<span class="sr-only">: ${esc(r.name)}</span></a></li>`;
   fill("pricing-quick", P.quick ? `
     <div class="pstart-h"><p class="pex-h">${esc(P.quick.title)}</p><p class="psub">${esc(P.quick.sub)}</p></div>
-    <ul class="pstart-list pq-list">${P.quick.items.map(startRow).join("")}</ul>${P.quick.note ? `<p class="pq-note">${esc(P.quick.note)}</p>` : ""}` : "");
+    <ul class="pstart-list pq-list">${P.quick.items.map(startRow).join("")}</ul>${P.quick.note ? `<p class="pq-note">${esc(P.quick.note)} <a href="/services/quick-digital-services/">More about quick services</a></p>` : ""}` : "");
   fill("pricing", P.categories.map((c) => `
     <article class="card pcard pcat reveal${c.prices ? " pcat-priced" : ""}"><p class="ptag">${esc(c.tag)}</p><h3 class="pname">${esc(c.name)}</h3>
       <p class="pprice${quoteCls(c.price)}">${esc(c.price)}</p>${c.sub ? `<p class="psub">${esc(c.sub)}</p>` : ""}
