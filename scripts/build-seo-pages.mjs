@@ -179,7 +179,8 @@ function page(p) {
 
 function hubPage() {
   const groups = [
-    ["Websites & online sales", ["website-development-chennai", "ecommerce-website-development-chennai", "google-business-profile-setup-chennai", "website-maintenance-services-chennai"]],
+    ["Websites & online sales", ["website-development-chennai", "affordable-website-development-chennai", "ecommerce-website-development-chennai", "website-maintenance-services-chennai"]],
+    ["Quick services & SEO", ["quick-digital-services", "seo-services-chennai", "google-business-profile-setup-chennai"]],
     ["Business software", ["software-development-company-chennai", "custom-crm-development", "inventory-management-software", "student-management-software", "android-app-development-chennai"]],
     ["Automation, data & integrations", ["business-automation-services-chennai", "business-dashboard-development", "api-integration-services"]]
   ];
