@@ -415,6 +415,102 @@
       ],
       related: ["website-development-chennai", "google-business-profile-setup-chennai", "ecommerce-website-development-chennai", "api-integration-services"]
     }
+    ,{
+      slug: "affordable-website-development-chennai",
+      service: "Business Website Development",
+      nav: "Affordable websites",
+      title: "Affordable Website Development in Chennai | From ₹4,499",
+      desc: "Budget-friendly website development in Chennai for small businesses: landing pages from ₹4,499, business websites from ₹8,999. Clear prices, no lock-in.",
+      kicker: "Affordable websites · Chennai",
+      h1: "Affordable, professional websites for small businesses.",
+      lead: "A budget-friendly website does not have to look cheap. Clear starting prices, a fixed written scope, and a fast, mobile-first site you own, built by a Chennai team.",
+      intro: [
+        "Small businesses and startups need a website that works without a big agency budget. We keep costs down by agreeing a clear scope before we start, building only what you need now, and setting the site up on your own accounts so there are no ongoing licence fees to us.",
+        "Affordable does not mean basic. Every site is designed for phones first, loads quickly, has a clear call, WhatsApp or enquiry button, and launches with the search essentials set up. When your business grows, the same site can grow with it."
+      ],
+      builds: [
+        ["Landing page", "One focused, responsive page with an enquiry form. From ₹4,499."],
+        ["Portfolio website", "Up to five pages to show your work. From ₹5,499."],
+        ["Business website", "Up to eight pages with enquiry integration and basic SEO. From ₹8,999."],
+        ["WhatsApp and call buttons", "Customers reach you in one tap from any page."],
+        ["Search essentials included", "Titles, descriptions, structured data and a sitemap from day one."],
+        ["Room to grow", "Add pages, a catalogue or online ordering later without starting again."]
+      ],
+      fit: ["Small businesses getting their first website", "Startups that need to look credible quickly", "Shops, clinics, tutors and service providers in Chennai", "Owners replacing a free website builder or an outdated site"],
+      proof: { ...CS, text: "A Chennai spare-parts shop's catalogue website: shop-by-model navigation, availability on every part and WhatsApp enquiries, on the client's own domain." },
+      pricing: { items: [["Landing page", "From ₹4,499"], ["Portfolio website", "From ₹5,499"], ["Business website", "From ₹8,999"], ["Website maintenance", "From ₹999/month"]], note: "Starting prices for the build, agreed in a written scope. Domain and hosting are paid directly to the provider and are separate. You own the domain, hosting account and code." },
+      faqs: [
+        ["What is the most affordable way to get a business website?", "For most small businesses, a well-built landing page (from ₹4,499) or a compact business website (from ₹8,999) is enough to start. We will recommend the smallest option that does the job."],
+        ["Are there hidden costs?", "No. The build price is agreed in writing before work starts. Domain and hosting are paid to the provider in your name, and anything extra is quoted before we do it."],
+        ["Will a budget website look professional?", "Yes. Every site is custom-designed, mobile-first and fast. We save cost on scope, not on quality."],
+        ["Can I upgrade later?", "Yes. You can add pages, a product catalogue, online ordering or a booking system later without rebuilding from scratch."],
+        ["Do I need to pay every month?", "Only if you want ongoing help. Monthly maintenance is optional and starts from ₹999/month; otherwise you just renew your domain and hosting."]
+      ],
+      related: ["website-development-chennai", "quick-digital-services", "website-maintenance-services-chennai", "ecommerce-website-development-chennai"]
+    },
+    {
+      slug: "quick-digital-services",
+      service: "Technical Website Support",
+      nav: "Quick digital services",
+      title: "Quick Digital Services for Small Businesses | From ₹799",
+      desc: "Quick, fixed-price digital services: SEO audit from ₹999, Google Business Profile from ₹999, speed audit from ₹799, business email, analytics and website fixes.",
+      kicker: "Quick digital services",
+      h1: "Quick digital services with clear starting prices.",
+      lead: "Small, fixed-scope jobs that make a real difference: an SEO audit, a proper Google Business Profile, a faster website, business email on your domain or a fix for something that is broken.",
+      intro: [
+        "Not every improvement needs a big project. Many businesses lose customers to small problems: a listing with the wrong hours, a slow homepage, a contact form that stopped working, or an email address on a free provider. Each of these is a quick, fixed-scope job.",
+        "You tell us what you need, we confirm the scope and price, and the job is usually done within days. If we find something bigger along the way, we tell you and quote it separately; nothing extra happens without your approval."
+      ],
+      builds: [
+        ["SEO audit & optimisation", "Find what holds your site back in search and fix the essentials. Audit from ₹999."],
+        ["Google Business Profile", "Set up or optimise your listing for local customers. From ₹999."],
+        ["Website speed optimisation", "Measure load times and fix the slow parts. Speed audit from ₹799."],
+        ["Business email setup", "Email on your own domain, with the DNS records done correctly."],
+        ["Analytics & Search Console", "See where visitors come from and how Google shows your site."],
+        ["Fixes and technical support", "Broken forms, errors, domain and SSL issues, sorted as one-off jobs."]
+      ],
+      fit: ["Businesses with a website that needs a tune-up", "Owners who want a quick win before a bigger project", "Shops and service businesses new to Google search", "Anyone with one specific problem to fix"],
+      pricing: { items: [["Basic SEO audit", "From ₹999"], ["Google Business Profile setup", "From ₹999"], ["Website speed audit", "From ₹799"], ["Website maintenance", "From ₹999/month"]], note: "Starting prices for fixed-scope jobs. Audits report what to fix; carrying out fixes beyond the agreed scope is quoted separately. We do not guarantee search rankings, traffic or leads." },
+      faqs: [
+        ["How quickly can you do these jobs?", "Most quick services are completed within a few days of confirming the scope. We give you a date before we start."],
+        ["What does the ₹999 SEO audit include?", "A review of technical SEO, on-page basics and quick wins, delivered as a prioritised list of what to fix. Fixes can be done by us as a separate quote, or by your own developer."],
+        ["Can you fix a website you did not build?", "Usually, yes. We review how it is built and hosted first, then confirm the fix and the price."],
+        ["Do you offer these in Chennai only?", "We are based in Chennai, and quick services are done remotely, so we work with businesses anywhere in India."]
+      ],
+      related: ["seo-services-chennai", "google-business-profile-setup-chennai", "website-maintenance-services-chennai", "affordable-website-development-chennai"]
+    },
+    {
+      slug: "seo-services-chennai",
+      service: "SEO Audit & Optimisation",
+      nav: "SEO services",
+      title: "SEO Services in Chennai | SEO Audit from ₹999 | STB",
+      desc: "SEO services in Chennai: SEO audits from ₹999, on-page optimisation, local SEO, Google Business Profile, Search Console setup and monthly monitoring.",
+      kicker: "SEO services · Chennai",
+      h1: "SEO services that fix what holds your website back.",
+      lead: "Honest, practical SEO for small businesses: find the technical and on-page problems, fix the essentials, set up local search properly and keep an eye on it every month.",
+      intro: [
+        "Most small business websites are not held back by a lack of tricks; they are held back by basics. Pages with no clear titles, slow loading on phones, missing local details, no sitemap, or a Google Business Profile that is incomplete. Fixing these is the foundation every other SEO effort depends on.",
+        "We start with an audit that shows exactly what to fix, in order of impact. Then we can make the fixes, set up Google Search Console and your Business Profile, and monitor the results monthly. We report what changed and what we found, and we never promise a ranking."
+      ],
+      builds: [
+        ["SEO audit", "Technical and on-page review with a prioritised fix list. From ₹999."],
+        ["On-page optimisation", "Titles, descriptions, headings, internal links and content structure."],
+        ["Technical SEO", "Speed, mobile layout, sitemaps, indexing and structured data."],
+        ["Local SEO", "Google Business Profile, consistent business details and local pages."],
+        ["Search Console setup", "Verify your site, submit the sitemap and fix indexing problems."],
+        ["Monthly SEO monitoring", "Track indexing, search errors and performance, and act on changes."]
+      ],
+      fit: ["Businesses whose website does not appear on Google", "Sites that lost traffic after a redesign", "Local businesses that want to show up in Chennai searches", "Owners who want clear reports, not jargon"],
+      proof: { label: "samtechbuilds.com", href: "/services/", kind: "Our own site", text: "This website uses the same approach: clear service pages, structured data, a sitemap and Search Console, all set up and monitored by us." },
+      pricing: { items: [["Basic SEO audit", "From ₹999"], ["Google Business Profile setup", "From ₹999"], ["Website speed audit", "From ₹799"], ["SEO monitoring", "Monthly, quoted on scope"]], note: "Starting prices. Fixes beyond the audit's agreed scope are quoted separately. We do not guarantee search rankings, traffic or leads; nobody honestly can." },
+      faqs: [
+        ["How much do SEO services cost in Chennai?", "Our SEO audit starts from ₹999 and a Google Business Profile setup from ₹999. Ongoing monitoring and larger optimisation work are quoted on scope."],
+        ["Can you guarantee first-page rankings?", "No, and you should be careful of anyone who does. We fix the problems that stop your site ranking, set up local search properly and report honestly on what changes."],
+        ["How long does SEO take to show results?", "Technical fixes are picked up as Google re-crawls your site, usually within weeks. Rankings for competitive searches can take several months and depend on your market."],
+        ["Do you do local SEO for Chennai businesses?", "Yes. Local SEO, including your Google Business Profile and consistent business details, is often the biggest win for businesses serving Chennai customers."]
+      ],
+      related: ["quick-digital-services", "google-business-profile-setup-chennai", "website-development-chennai", "website-maintenance-services-chennai"]
+    }
   ];
 
   const hub = {
