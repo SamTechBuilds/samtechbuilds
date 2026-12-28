@@ -111,7 +111,7 @@ window.SITE = {
   // STB Industry Demo Platform (separate site, stb-demo). One showroom, 16 live interactive demos,
   // one per industry. Keep live: false until the platform is deployed; until then shown as "Coming soon".
   stbDemo: {
-    name: "STB Industry Demo Platform", url: "https://stb-demo-five.vercel.app/", live: true,
+    name: "STB Industry Demo Platform", url: "https://demo.samtechbuilds.com/", live: true,
     tagline: "See your industry, live, before you commit to a build.",
     intro: "16 interactive demo applications, one per industry, each with a public storefront and an admin dashboard — a fast way to see what a custom STB application could look like for your business.",
     // Mirrors src/showroom/data/demoRegistry.ts in the stb-demo repo. "route" builds the direct demo link.
